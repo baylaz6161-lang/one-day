@@ -137,6 +137,71 @@ body {
 }
 .med-btn.taken .med-btn-label { color: #0f0f1a; opacity: 0.7; }
 
+/* ===== SU BÖLÜMÜ ===== */
+.water-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 5px 0;
+}
+.water-display {
+  flex: 1;
+  text-align: center;
+}
+.water-total {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--info);
+  line-height: 1;
+}
+.water-unit {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+.water-goal {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+.water-bar {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.water-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5d9cad, #7fb3cc);
+  transition: width 0.3s;
+}
+.water-add-btn {
+  background: var(--info);
+  color: #fff;
+  border: none;
+  padding: 18px 24px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 120px;
+  transition: transform 0.1s;
+}
+.water-add-btn:active { transform: scale(0.95); background: #4a8599; }
+.water-undo {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
 .mood-slider-wrap {
   padding: 15px 10px 5px;
 }
@@ -370,6 +435,7 @@ body {
   min-height: 280px;
 }
 
+.chart-wrap { position: relative; height: 260px; width: 100%; }
 .chart-title {
   font-size: 15px;
   font-weight: 600;
@@ -701,6 +767,23 @@ body {
     </div>
   </div>
 
+  <!-- SU -->
+  <div class="quick-section">
+    <div class="section-label">💧 Su</div>
+    <div class="water-row">
+      <div class="water-display">
+        <div class="water-total" id="waterTotal">0</div>
+        <div class="water-unit">ml bugün</div>
+        <div class="water-goal" id="waterGoal">Hedef: 2000 ml · 0%</div>
+        <div class="water-bar"><div class="water-bar-fill" id="waterBarFill" style="width:0%"></div></div>
+      </div>
+      <button class="water-add-btn" onclick="addWater()">+100 ml</button>
+    </div>
+    <div style="text-align:center;">
+      <button class="water-undo" onclick="undoWater()">↶ Son 100ml'yi geri al</button>
+    </div>
+  </div>
+
   <!-- RUH HALİ -->
   <div class="quick-section">
     <div class="section-label">🎯 Şu an nasılsın?</div>
@@ -734,9 +817,9 @@ body {
         <span class="event-icon">😰</span>
         <span class="event-label">Stres</span>
       </button>
-      <button class="event-btn" data-event="water" onclick="toggleEvent('water')">
-        <span class="event-icon">💧</span>
-        <span class="event-label">Su</span>
+      <button class="event-btn" data-event="sleep" onclick="toggleEvent('sleep')">
+        <span class="event-icon">😴</span>
+        <span class="event-label">Uyku</span>
       </button>
     </div>
 
@@ -766,13 +849,13 @@ body {
   <div class="chart-container">
     <div class="chart-title">Gün içi ruh hali + ilaç</div>
     <div class="chart-subtitle">İlaç saatleri dikey çizgiler. Pik/crash deseni gözüküyor.</div>
-    <canvas id="dailyChart"></canvas>
+    <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
   </div>
 
   <div class="chart-container">
     <div class="chart-title">Son 7 gün - üst üste</div>
     <div class="chart-subtitle">Her günün eğrisi. Hangi saatte iyisin, hangisinde crash?</div>
-    <canvas id="weeklyChart"></canvas>
+    <div class="chart-wrap" id="weeklyWrap"><canvas id="weeklyChart"></canvas></div>
   </div>
 </div>
 
@@ -1005,6 +1088,59 @@ function updateMedButtonStates() {
   document.querySelector('[data-med="MPH10"]').classList.toggle('taken', has10);
 }
 
+// ============ SU ============
+const WATER_GOAL_ML = 2000;
+
+function addWater() {
+  const now = new Date();
+  const entry = {
+    id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    ts: now.toISOString(),
+    type: 'water',
+    amount: 100
+  };
+  data.entries.push(entry);
+  saveData(data);
+  updateWaterDisplay();
+  renderTodayFeed();
+  // Küçük görsel feedback, toast gösterme (çok sık basacak)
+}
+
+function undoWater() {
+  const today = dateKey(new Date());
+  const waters = data.entries
+    .filter(e => dateKey(new Date(e.ts)) === today && e.type === 'water')
+    .sort((a,b) => new Date(b.ts) - new Date(a.ts));
+  if (waters.length === 0) {
+    showToast('Bugün su girişi yok');
+    return;
+  }
+  const last = waters[0];
+  data.entries = data.entries.filter(e => e.id !== last.id);
+  saveData(data);
+  updateWaterDisplay();
+  renderTodayFeed();
+  showToast('100 ml geri alındı');
+}
+
+function todayWaterTotal() {
+  const today = dateKey(new Date());
+  return data.entries
+    .filter(e => dateKey(new Date(e.ts)) === today && e.type === 'water')
+    .reduce((sum, e) => sum + (e.amount || 100), 0);
+}
+
+function updateWaterDisplay() {
+  const total = todayWaterTotal();
+  const pct = Math.min(100, Math.round((total / WATER_GOAL_ML) * 100));
+  const el = document.getElementById('waterTotal');
+  const goalEl = document.getElementById('waterGoal');
+  const fillEl = document.getElementById('waterBarFill');
+  if (el) el.textContent = total;
+  if (goalEl) goalEl.textContent = `Hedef: ${WATER_GOAL_ML} ml · ${pct}%`;
+  if (fillEl) fillEl.style.width = pct + '%';
+}
+
 // ============ RUH HALİ ============
 const moodSlider = document.getElementById('moodSlider');
 const moodNumber = document.getElementById('moodNumber');
@@ -1096,7 +1232,24 @@ function renderTodayFeed() {
     return;
   }
 
-  feed.innerHTML = todayEntries.map(e => {
+  // Water'ları ayır ve toplu göster (çok fazla giriş olacak çünkü)
+  const waterEntries = todayEntries.filter(e => e.type === 'water');
+  const otherEntries = todayEntries.filter(e => e.type !== 'water');
+  const totalWater = waterEntries.reduce((s,e)=>s+(e.amount||100),0);
+
+  let waterSummary = '';
+  if (waterEntries.length > 0) {
+    const lastWater = waterEntries[0]; // en yeni
+    const lastT = new Date(lastWater.ts);
+    const lastTime = pad(lastT.getHours())+':'+pad(lastT.getMinutes());
+    waterSummary = `
+      <div class="feed-entry" style="border-left-color:#5d9cad;">
+        <div class="feed-time">${lastTime}</div>
+        <div class="feed-content">💧 Bugün toplam: <strong style="color:#5d9cad;">${totalWater} ml</strong> (${waterEntries.length}×100ml)</div>
+      </div>`;
+  }
+
+  feed.innerHTML = waterSummary + otherEntries.map(e => {
     const t = new Date(e.ts);
     const timeStr = pad(t.getHours()) + ':' + pad(t.getMinutes());
 
@@ -1109,7 +1262,7 @@ function renderTodayFeed() {
         </div>`;
     } else if (e.type === 'mood') {
       const eventsStr = (e.events && e.events.length)
-        ? ' · ' + e.events.map(ev => ({coffee:'☕',food:'🍽️',sport:'💪',stress:'😰',water:'💧'})[ev]).join(' ')
+        ? ' · ' + e.events.map(ev => ({coffee:'☕',food:'🍽️',sport:'💪',stress:'😰',sleep:'😴',water:'💧'})[ev]).join(' ')
         : '';
       const noteStr = e.note ? `<div style="font-size:12px; color:var(--text-dim); margin-top:4px;">${escapeHtml(e.note)}</div>` : '';
       return `
@@ -1142,6 +1295,7 @@ function deleteEntry(id) {
   saveData(data);
   renderTodayFeed();
   updateMedButtonStates();
+  updateWaterDisplay();
 }
 
 // ============ TOAST ============
@@ -1206,37 +1360,91 @@ function renderCharts() {
     }
   };
 
+  // --- Günlük grafik: x ekseni verinin olduğu saat aralığına yakınlaşır ---
+  const waterEntries = dayEntries.filter(e => e.type === 'water').sort((a,b)=>new Date(a.ts)-new Date(b.ts));
+  let cum = 0;
+  const waterPoints = waterEntries.map(e => {
+    const t = new Date(e.ts);
+    cum += (e.amount || 100);
+    return { x: t.getHours() + t.getMinutes()/60, y: cum };
+  });
+
+  const allX = moodPoints.map(p=>p.x).concat(medLines.map(m=>m.x));
+  let xMin = 6, xMax = 22;
+  if (allX.length) {
+    const lo = Math.min(...allX), hi = Math.max(...allX);
+    xMin = Math.max(0, Math.floor(lo) - 1);
+    xMax = Math.min(24, Math.ceil(hi) + 2);
+    if (xMax - xMin < 8) {
+      const mid = (xMin + xMax) / 2;
+      xMin = Math.max(0, Math.floor(mid - 4));
+      xMax = Math.min(24, xMin + 8);
+    }
+  }
+
+  // Boş / az veri ipucu
+  const dailyContainer = document.getElementById('dailyChart').closest('.chart-container');
+  let dHint = document.getElementById('dailyHint');
+  if (!dHint) {
+    dHint = document.createElement('div');
+    dHint.id = 'dailyHint';
+    dHint.style.cssText = 'text-align:center; font-size:12px; color:var(--text-dim); margin-top:8px;';
+    dailyContainer.appendChild(dHint);
+  }
+  if (moodPoints.length === 0) dHint.textContent = 'Bu gün için henüz ruh hali girişi yok.';
+  else if (moodPoints.length < 3) dHint.textContent = 'Az giriş var: gün içinde birkaç kez daha ruh hali kaydedince eğri anlamlı olur.';
+  else dHint.textContent = '';
+
+  moodPoints.sort((a,b)=>a.x-b.x);
+
   if (dailyChartInstance) dailyChartInstance.destroy();
   const ctx1 = document.getElementById('dailyChart').getContext('2d');
+  const datasets = [{
+    label: 'Ruh hali',
+    data: moodPoints,
+    borderColor: '#f5d7a3',
+    backgroundColor: 'rgba(245, 215, 163, 0.08)',
+    borderWidth: moodPoints.length < 3 ? 0 : 2,
+    showLine: moodPoints.length >= 3,
+    tension: 0,
+    pointRadius: 7,
+    pointHoverRadius: 9,
+    pointBackgroundColor: moodPoints.map(p => moodColor(p.y)),
+    pointBorderColor: '#1a1a2e',
+    pointBorderWidth: 2,
+    yAxisID: 'y',
+    fill: false
+  }];
+  if (waterPoints.length) {
+    datasets.push({
+      label: 'Su (ml, birikimli)',
+      data: waterPoints,
+      borderColor: 'rgba(93,156,173,0.8)',
+      backgroundColor: 'rgba(93,156,173,0.12)',
+      stepped: true,
+      borderWidth: 1.5,
+      pointRadius: 0,
+      fill: true,
+      yAxisID: 'y2'
+    });
+  }
   dailyChartInstance = new Chart(ctx1, {
     type: 'line',
-    data: {
-      datasets: [{
-        label: 'Ruh hali',
-        data: moodPoints,
-        borderColor: '#f5d7a3',
-        backgroundColor: 'rgba(245, 215, 163, 0.1)',
-        tension: 0.3,
-        pointRadius: 5,
-        pointBackgroundColor: moodPoints.map(p => moodColor(p.y)),
-        fill: true
-      }]
-    },
+    data: { datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false }
-      },
+      plugins: { legend: { display: waterPoints.length > 0, labels: { color: '#8a8a9e', font: { size: 10 } } } },
       scales: {
-        x: { type: 'linear', min: 0, max: 24, ticks: { color: '#8a8a9e', stepSize: 3, callback: v => v+':00' }, grid: { color: '#2d2d4a' } },
-        y: { min: -5, max: 10, ticks: { color: '#8a8a9e', stepSize: 2 }, grid: { color: '#2d2d4a' } }
+        x: { type: 'linear', min: xMin, max: xMax, ticks: { color: '#8a8a9e', stepSize: 1, callback: v => Number.isInteger(v) ? v+':00' : '' }, grid: { color: '#2d2d4a' } },
+        y: { min: -5, max: 10, ticks: { color: '#8a8a9e', stepSize: 5 }, grid: { color: '#2d2d4a' } },
+        y2: { display: waterPoints.length > 0, position: 'right', min: 0, max: Math.max(WATER_GOAL_ML, cum), ticks: { color: '#5d9cad', stepSize: 500 }, grid: { drawOnChartArea: false } }
       }
     },
     plugins: [medLinesPlugin]
   });
 
-  // Haftalık: Son 7 günün eğrileri üst üste
+  // --- Haftalık: en az 2 gün, her birinde en az 2 giriş olunca göster ---
   const weeklyDatasets = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(currentChartDate);
@@ -1247,14 +1455,15 @@ function renderCharts() {
       .map(e => {
         const t = new Date(e.ts);
         return { x: t.getHours() + t.getMinutes()/60, y: e.mood };
-      });
+      })
+      .sort((a,b)=>a.x-b.x);
     if (dayMoods.length < 2) continue;
 
     const isToday = i === 0;
     weeklyDatasets.push({
       label: dateKey(d).slice(5),
       data: dayMoods,
-      borderColor: isToday ? '#f5d7a3' : `hsla(${180 + i*20}, 40%, 60%, ${isToday?1:0.4})`,
+      borderColor: isToday ? '#f5d7a3' : `hsla(${180 + i*20}, 40%, 60%, 0.5)`,
       borderWidth: isToday ? 3 : 1.5,
       tension: 0.3,
       pointRadius: isToday ? 3 : 1,
@@ -1263,22 +1472,36 @@ function renderCharts() {
   }
 
   if (weeklyChartInstance) weeklyChartInstance.destroy();
-  const ctx2 = document.getElementById('weeklyChart').getContext('2d');
-  weeklyChartInstance = new Chart(ctx2, {
-    type: 'line',
-    data: { datasets: weeklyDatasets },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: true, labels: { color: '#8a8a9e', font: { size: 10 } } }
-      },
-      scales: {
-        x: { type: 'linear', min: 0, max: 24, ticks: { color: '#8a8a9e', stepSize: 3, callback: v => v+':00' }, grid: { color: '#2d2d4a' } },
-        y: { min: -5, max: 10, ticks: { color: '#8a8a9e', stepSize: 2 }, grid: { color: '#2d2d4a' } }
+  weeklyChartInstance = null;
+  const wCanvas = document.getElementById('weeklyChart');
+  let wHint = document.getElementById('weeklyHint');
+  if (!wHint) {
+    wHint = document.createElement('div');
+    wHint.id = 'weeklyHint';
+    wHint.style.cssText = 'text-align:center; color:var(--text-dim); font-size:13px; padding:50px 10px;';
+    wCanvas.closest('.chart-container').appendChild(wHint);
+  }
+  if (weeklyDatasets.length < 2) {
+    document.getElementById('weeklyWrap').style.display = 'none';
+    wHint.style.display = 'block';
+    wHint.textContent = 'Karşılaştırma için en az 2 günde, her birinde en az 2 ruh hali girişi gerekir. Şu an: ' + weeklyDatasets.length + ' gün.';
+  } else {
+    document.getElementById('weeklyWrap').style.display = '';
+    wHint.style.display = 'none';
+    weeklyChartInstance = new Chart(wCanvas.getContext('2d'), {
+      type: 'line',
+      data: { datasets: weeklyDatasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: true, labels: { color: '#8a8a9e', font: { size: 10 } } } },
+        scales: {
+          x: { type: 'linear', min: 6, max: 24, ticks: { color: '#8a8a9e', stepSize: 3, callback: v => v+':00' }, grid: { color: '#2d2d4a' } },
+          y: { min: -5, max: 10, ticks: { color: '#8a8a9e', stepSize: 5 }, grid: { color: '#2d2d4a' } }
+        }
       }
-    }
-  });
+    });
+  }
 }
 
 // ============ TAKVİM ============
@@ -1358,8 +1581,10 @@ function showDayDetail(key) {
           <div>💊 ${e.medication.dose}mg</div>
           <div class="day-detail-time">${tStr}</div>
         </div>`;
+      } else if (e.type === 'water') {
+        return '';
       } else {
-        const eventsStr = (e.events||[]).map(ev => ({coffee:'☕',food:'🍽️',sport:'💪',stress:'😰',water:'💧'})[ev]).join(' ');
+        const eventsStr = (e.events||[]).map(ev => ({coffee:'☕',food:'🍽️',sport:'💪',stress:'😰',sleep:'😴',water:'💧'})[ev]).join(' ');
         return `<div class="day-detail-entry">
           <div>
             <strong style="color:${moodColor(e.mood)}">${e.mood>0?'+':''}${e.mood}</strong>
@@ -1370,6 +1595,10 @@ function showDayDetail(key) {
         </div>`;
       }
     }).join('');
+    const wTotal = entries.filter(e=>e.type==='water').reduce((a,e)=>a+(e.amount||100),0);
+    if (wTotal > 0) {
+      document.getElementById('modalBody').innerHTML += `<div class="day-detail-entry"><div>💧 Su toplamı: <strong style="color:#5d9cad;">${wTotal} ml</strong></div><div class="day-detail-time"></div></div>`;
+    }
   }
 
   document.getElementById('modal').classList.add('show');
@@ -1550,6 +1779,9 @@ function setupNotifications() {
 function scheduleReminders() {
   const times = ['08:00', '10:00', '13:00', '17:00', '21:00'];
   const labels = ['Sabah girişi', 'Pik kontrolü', 'Öğle dozu + ruh hali', 'Crash kontrolü', 'Akşam girişi'];
+  const fire = (body, tag) => {
+    try { new Notification('One Day', { body, tag }); } catch(e) {}
+  };
 
   times.forEach((t, i) => {
     const [h, m] = t.split(':').map(Number);
@@ -1557,18 +1789,29 @@ function scheduleReminders() {
     const target = new Date();
     target.setHours(h, m, 0, 0);
     if (target <= now) target.setDate(target.getDate() + 1);
-    const delay = target - now;
     setTimeout(() => {
-      new Notification('One Day', { body: labels[i], tag: 'oneday-' + i });
-      setInterval(() => {
-        new Notification('One Day', { body: labels[i], tag: 'oneday-' + i });
-      }, 24*60*60*1000);
-    }, delay);
+      fire(labels[i], 'oneday-' + i);
+      setInterval(() => fire(labels[i], 'oneday-' + i), 24*60*60*1000);
+    }, target - now);
+  });
+
+  // Su hatırlatıcısı: 09:00–21:00 arası her 2 saatte bir, bugün 2 saatte 200 ml'den az içildiyse
+  [9, 11, 13, 15, 17, 19, 21].forEach(h => {
+    const now = new Date();
+    const target = new Date();
+    target.setHours(h, 0, 0, 0);
+    if (target <= now) target.setDate(target.getDate() + 1);
+    const check = () => {
+      const total = todayWaterTotal();
+      const expected = Math.round(WATER_GOAL_ML * (new Date().getHours() - 8) / 13 / 100) * 100;
+      if (total < expected) fire('💧 Su iç! Bugün ' + total + ' ml. Bir bardak (+100 ml) ekle.', 'oneday-water');
+    };
+    setTimeout(() => { check(); setInterval(check, 24*60*60*1000); }, target - now);
   });
 }
 
 function editReminderTimes() {
-  alert('v2 özelliği. Şimdilik varsayılan saatler kullanılıyor: 8:00, 10:00, 13:00, 17:00, 21:00');
+  alert('Şimdilik varsayılan saatler: 8:00, 10:00, 13:00, 17:00, 21:00. Su hatırlatması: 09:00–21:00 arası 2 saatte bir (hedefin gerisindeysen).');
 }
 
 function exportJSON() {
@@ -1595,6 +1838,7 @@ function importJSON(e) {
       showToast('Yedek yüklendi');
       renderTodayFeed();
       updateMedButtonStates();
+      updateWaterDisplay();
     } catch(err) {
       alert('Dosya okunamadı: ' + err.message);
     }
@@ -1630,17 +1874,20 @@ function exportPrint() {
     <p><strong>Hasta:</strong> Mert Akyıldız (geb. 24.01.1980)</p>
     <p><strong>Dönem:</strong> ${dateKey(ago30)} – ${dateKey(now)}</p>
     <p><strong>İlaç:</strong> Methylphenidat retard 20mg sabah + 10mg öğle</p>
-    <p><strong>Toplam giriş:</strong> ${relevant.length}</p>
+    <p><strong>Toplam giriş:</strong> ${relevant.filter(e=>e.type!=='water').length}</p>
   `;
 
   Object.keys(days).sort().reverse().forEach(k => {
     const avg = dayAverage(k);
-    html += `<h2>${k} ${avg !== null ? '· Ortalama: ' + avg.toFixed(1) : ''}</h2>`;
+    const wml = days[k].filter(e=>e.type==='water').reduce((a,e)=>a+(e.amount||100),0);
+    html += `<h2>${k} ${avg !== null ? '· Ortalama: ' + avg.toFixed(1) : ''}${wml ? ' · Su: ' + wml + ' ml' : ''}</h2>`;
     days[k].sort((a,b) => new Date(a.ts) - new Date(b.ts)).forEach(e => {
       const t = new Date(e.ts);
       const tStr = pad(t.getHours())+':'+pad(t.getMinutes());
       if (e.type === 'medication') {
         html += `<div class="entry med">${tStr} - 💊 ${e.medication.dose}mg</div>`;
+      } else if (e.type === 'water') {
+        return;
       } else {
         const ev = (e.events||[]).join(', ');
         html += `<div class="entry mood">${tStr} - Ruh hali: ${e.mood>0?'+':''}${e.mood}${ev?' ('+ev+')':''}${e.note?' — '+escapeHtml(e.note):''}</div>`;
@@ -1662,6 +1909,7 @@ function deleteAll() {
   showToast('Veriler silindi');
   renderTodayFeed();
   updateMedButtonStates();
+  updateWaterDisplay();
 }
 
 // ============ BAŞLANGIÇ ============
@@ -1673,6 +1921,7 @@ function init() {
   moodLabel.textContent = 'Kaydırarak seç';
   renderTodayFeed();
   updateMedButtonStates();
+  updateWaterDisplay();
 }
 
 init();
