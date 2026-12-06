@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#fff1d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>One Day · Bir Gün</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMWExYTJlIi8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMjYwIiByPSIxMzAiIGZpbGw9IiNmNWQ3YTMiLz48Y2lyY2xlIGN4PSIyNjAiIGN5PSIyMzIiIHI9IjExNSIgZmlsbD0iIzFhMWEyZSIvPjxjaXJjbGUgY3g9IjM1NSIgY3k9IjE0MCIgcj0iOCIgZmlsbD0iI2Y1ZDdhMyIvPjxjaXJjbGUgY3g9IjM5NSIgY3k9IjIxMCIgcj0iNSIgZmlsbD0iI2Y1ZDdhMyIvPjxjaXJjbGUgY3g9IjM3MCIgY3k9IjM1NSIgcj0iNiIgZmlsbD0iI2Y1ZDdhMyIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjQxMCIgcj0iNyIgZmlsbD0iI2Y1ZDdhMyIvPjwvc3ZnPgo=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSIjMWExYTJlIi8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMjYwIiByPSIxMzAiIGZpbGw9IiNmNWQ3YTMiLz48Y2lyY2xlIGN4PSIyNjAiIGN5PSIyMzIiIHI9IjExNSIgZmlsbD0iIzFhMWEyZSIvPjxjaXJjbGUgY3g9IjM1NSIgY3k9IjE0MCIgcj0iOCIgZmlsbD0iI2Y1ZDdhMyIvPjxjaXJjbGUgY3g9IjM5NSIgY3k9IjIxMCIgcj0iNSIgZmlsbD0iI2Y1ZDdhMyIvPjxjaXJjbGUgY3g9IjM3MCIgY3k9IjM1NSIgcj0iNiIgZmlsbD0iI2Y1ZDdhMyIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjQxMCIgcj0iNyIgZmlsbD0iI2Y1ZDdhMyIvPjwvc3ZnPgo=">
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk9uZSBEYXkgwrcgQmlyIEfDvG4iLAogICJzaG9ydF9uYW1lIjogIk9uZSBEYXkiLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzFhMWEyZSIsCiAgInRoZW1lX2NvbG9yIjogIiMxYTFhMmUiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogWwogICAgeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQTFNVElnTlRFeUlqNDhjbVZqZENCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnY25nOUlqazJJaUJtYVd4c1BTSWpNV0V4WVRKbElpOCtQR05wY21Oc1pTQmplRDBpTWpFd0lpQmplVDBpTWpZd0lpQnlQU0l4TXpBaUlHWnBiR3c5SWlObU5XUTNZVE1pTHo0OFkybHlZMnhsSUdONFBTSXlOakFpSUdONVBTSXlNeklpSUhJOUlqRXhOU0lnWm1sc2JEMGlJekZoTVdFeVpTSXZQanhqYVhKamJHVWdZM2c5SWpNMU5TSWdZM2s5SWpFME1DSWdjajBpT0NJZ1ptbHNiRDBpSTJZMVpEZGhNeUl2UGp4amFYSmpiR1VnWTNnOUlqTTVOU0lnWTNrOUlqSXhNQ0lnY2owaU5TSWdabWxzYkQwaUkyWTFaRGRoTXlJdlBqeGphWEpqYkdVZ1kzZzlJak0zTUNJZ1kzazlJak0xTlNJZ2NqMGlOaUlnWm1sc2JEMGlJMlkxWkRkaE15SXZQanhqYVhKamJHVWdZM2c5SWpNeE5TSWdZM2s5SWpReE1DSWdjajBpTnlJZ1ptbHNiRDBpSTJZMVpEZGhNeUl2UGp3dmMzWm5QZ289IiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55In0sCiAgICB7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBMU1USWdOVEV5SWo0OGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWprMklpQm1hV3hzUFNJak1XRXhZVEpsSWk4K1BHTnBjbU5zWlNCamVEMGlNakV3SWlCamVUMGlNall3SWlCeVBTSXhNekFpSUdacGJHdzlJaU5tTldRM1lUTWlMejQ4WTJseVkyeGxJR040UFNJeU5qQWlJR041UFNJeU16SWlJSEk5SWpFeE5TSWdabWxzYkQwaUl6RmhNV0V5WlNJdlBqeGphWEpqYkdVZ1kzZzlJak0xTlNJZ1kzazlJakUwTUNJZ2NqMGlPQ0lnWm1sc2JEMGlJMlkxWkRkaE15SXZQanhqYVhKamJHVWdZM2c5SWpNNU5TSWdZM2s5SWpJeE1DSWdjajBpTlNJZ1ptbHNiRDBpSTJZMVpEZGhNeUl2UGp4amFYSmpiR1VnWTNnOUlqTTNNQ0lnWTNrOUlqTTFOU0lnY2owaU5pSWdabWxzYkQwaUkyWTFaRGRoTXlJdlBqeGphWEpqYkdVZ1kzZzlJak14TlNJZ1kzazlJalF4TUNJZ2NqMGlOeUlnWm1sc2JEMGlJMlkxWkRkaE15SXZQand2YzNablBnbz0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJtYXNrYWJsZSJ9CiAgXQp9Cg==">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --border: #e4e7ee;
+  --text: #1c2233;
+  --text-dim: #6b7385;
+  --accent: #8a5a0a;
+  --gold: #e0a93b;
+  --good: #4f8a73;
+  --warn: #c98a3d;
+  --bad: #d9826f;
+  --critical: #b03a2e;
+  --info: #4a8fa6;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(180deg, #fff1d6 0%, #e4f0fa 38%, #f3f5f8 70%) fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 80px;
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-header {
+  background: rgba(255,248,232,0.85);
+  backdrop-filter: blur(8px);
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(138,90,10,0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.app-subtitle {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.today-badge {
+  background: var(--surface-2);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.screen {
+  display: none;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.screen.active { display: block; }
+
+/* ===== HIZLI GİRİŞ EKRANI ===== */
+.quick-section {
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgba(60,70,100,0.06);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border);
+}
+
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.med-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.med-btn {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 18px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.med-btn:active { transform: scale(0.96); }
+.med-btn.taken { background: var(--good); color: #fff; border-color: var(--good); }
+
+.med-btn-dose {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.med-btn-label {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.med-btn.taken .med-btn-label { color: #fff; opacity: 0.85; }
+
+/* ===== SU BÖLÜMÜ ===== */
+.water-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 5px 0;
+}
+.water-display {
+  flex: 1;
+  text-align: center;
+}
+.water-total {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--info);
+  line-height: 1;
+}
+.water-unit {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+.water-goal {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+.water-bar {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.water-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a8fa6, #7fb3cc);
+  transition: width 0.3s;
+}
+.water-add-btn {
+  background: var(--info);
+  color: #fff;
+  border: none;
+  padding: 18px 24px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 120px;
+  transition: transform 0.1s;
+}
+.water-add-btn:active { transform: scale(0.95); background: #4a8599; }
+.water-undo {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.mood-slider-wrap {
+  padding: 15px 10px 5px;
+}
+
+.mood-display {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.mood-number {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mood-label {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 6px;
+  min-height: 20px;
+}
+
+.mood-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--critical) 0%, var(--bad) 25%, #9aa1b2 50%, var(--good) 75%, var(--gold) 100%);
+  outline: none;
+  margin: 10px 0 15px;
+}
+
+.mood-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--text);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(28,34,51,0.25);
+}
+
+.mood-slider::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--text);
+  cursor: pointer;
+  border: none;
+}
+
+.mood-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 0 4px;
+}
+
+.event-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.event-btn {
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  padding: 12px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  color: var(--text);
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.event-btn:active { transform: scale(0.92); }
+.event-btn.active { background: var(--info); border-color: var(--info); color: #fff; }
+
+.event-icon { font-size: 22px; display: block; margin-bottom: 3px; }
+.event-label { font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+.event-btn.active .event-label { color: #fff; opacity: 0.9; }
+
+.save-btn {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 18px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 15px;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+}
+
+.save-btn:active { transform: scale(0.98); }
+
+.detail-toggle {
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--text-dim);
+  padding: 10px;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.detail-area {
+  display: none;
+  margin-top: 15px;
+}
+.detail-area.open { display: block; }
+
+.detail-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.detail-time {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ===== TODAY FEED (Günün girişleri) ===== */
+.today-feed {
+  margin-top: 20px;
+}
+
+.feed-entry {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-left: 3px solid var(--border);
+}
+
+.feed-entry.med { border-left-color: var(--good); }
+.feed-entry.mood { border-left-color: var(--info); }
+
+.feed-time {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  min-width: 50px;
+}
+
+.feed-content {
+  flex: 1;
+  font-size: 14px;
+}
+
+.feed-mood-num {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.feed-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 10px 14px;
+  min-width: 46px;
+  min-height: 46px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  padding: 8px 4px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  font-size: 10px;
+  transition: color 0.15s;
+}
+
+.nav-btn.active { color: var(--accent); }
+.nav-icon { font-size: 22px; display: block; margin-bottom: 2px; }
+
+/* ===== GRAFIK EKRANI ===== */
+.chart-container {
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgba(60,70,100,0.06);
+  border-radius: 24px;
+  padding: 18px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border);
+  position: relative;
+  min-height: 280px;
+}
+
+.chart-wrap { position: relative; height: 260px; width: 100%; }
+.chart-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.chart-subtitle {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 15px;
+}
+
+.day-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  background: var(--surface-2);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.day-nav button {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 18px;
+  font-family: inherit;
+}
+
+.day-nav .current-day {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== TAKVIM EKRANI ===== */
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.calendar-month {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  background: var(--surface);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-dim);
+  padding: 6px 0;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  background: var(--surface-2);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  font-size: 13px;
+  transition: transform 0.1s;
+}
+
+.cal-day.empty { background: transparent; cursor: default; }
+.cal-day:not(.empty):active { transform: scale(0.92); }
+
+.cal-day-num {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cal-day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 2px;
+  background: var(--text-dim);
+}
+
+.cal-day.today {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.cal-day.has-data { color: #0f0f1a; font-weight: 700; }
+
+/* Mood color scale */
+.mood-m5 { background: #7a2929 !important; color: #fff !important; }
+.mood-m3 { background: #a04545 !important; color: #fff !important; }
+.mood-m1 { background: #c0786b !important; color: #fff !important; }
+.mood-0  { background: #5a5a6e !important; color: #fff !important; }
+.mood-p2 { background: #7fa37f !important; color: #0f0f1a !important; }
+.mood-p5 { background: #7fb3a0 !important; color: #0f0f1a !important; }
+.mood-p8 { background: #a5d6b7 !important; color: #0f0f1a !important; }
+.mood-p10 { background: #f5d7a3 !important; color: #0f0f1a !important; }
+
+/* ===== ANALİZ EKRANI ===== */
+.insight-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--info);
+}
+
+.insight-card.good { border-left-color: var(--good); }
+.insight-card.warn { border-left-color: var(--warn); }
+.insight-card.bad { border-left-color: var(--bad); }
+
+.insight-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.insight-value {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.insight-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-dim);
+}
+
+.empty-state .emoji { font-size: 48px; margin-bottom: 15px; }
+
+/* ===== AYARLAR ===== */
+.settings-section {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+
+.settings-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-row:last-child { border-bottom: none; }
+
+.settings-label { font-size: 14px; }
+.settings-sub { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+.settings-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.settings-btn.danger { color: var(--bad); }
+.settings-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--good);
+  color: #0f0f1a;
+  padding: 12px 22px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.toast.show { opacity: 1; }
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: flex-end;
+  z-index: 300;
+  padding: 20px;
+}
+.modal.show { display: flex; }
+
+.modal-content {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 25px 20px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.day-detail-entry {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day-detail-time {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.modal-close {
+  background: var(--surface-2);
+  border: none;
+  color: var(--text);
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Privacy indicator */
+.privacy-badge {
+  background: var(--surface);
+  border: 1px solid var(--good);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--good);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.privacy-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--good);
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <div class="app-title">One Day · Bir Gün</div>
+    <div class="app-subtitle" id="todayDate">—</div>
+  </div>
+  <div class="today-badge" id="todayStatus">—</div>
+</header>
+
+<!-- ============ EKRAN 1: BUGÜN (Hızlı Giriş) ============ -->
+<div class="screen active" id="screen-today">
+
+  <!-- İLAÇ -->
+  <div class="quick-section">
+    <div class="section-label">💊 İlaç</div>
+    <div class="med-buttons">
+      <button class="med-btn" data-med="MPH20" onclick="takeMed('Methylphenidat retard', 20, 'MPH20')">
+        <div class="med-btn-dose">20<small style="font-size:12px"> mg</small></div>
+        <div class="med-btn-label">Sabah dozu</div>
+      </button>
+      <button class="med-btn" data-med="MPH10" onclick="takeMed('Methylphenidat retard', 10, 'MPH10')">
+        <div class="med-btn-dose">10<small style="font-size:12px"> mg</small></div>
+        <div class="med-btn-label">Öğle dozu</div>
+      </button>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; margin-top:12px; font-size:12px; color:var(--text-dim);">
+      <span>Daha önce aldıysan:</span>
+      <input type="time" id="manualMedTime" style="flex:1; padding:8px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2); color:var(--text); font-family:inherit;">
+      <select id="manualMedDose" style="padding:8px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2); color:var(--text); font-family:inherit;"><option value="20">20 mg</option><option value="10">10 mg</option></select>
+      <button onclick="addManualMed()" style="padding:8px 12px; border:none; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; font-family:inherit;">Ekle</button>
+    </div>
+  </div>
+
+  <!-- SU -->
+  <div class="quick-section">
+    <div class="section-label">💧 Su</div>
+    <div class="water-row">
+      <div class="water-display">
+        <div class="water-total" id="waterTotal">0</div>
+        <div class="water-unit">ml bugün</div>
+        <div class="water-goal" id="waterGoal">Hedef: 2000 ml · 0%</div>
+        <div class="water-bar"><div class="water-bar-fill" id="waterBarFill" style="width:0%"></div></div>
+      </div>
+      <button class="water-add-btn" onclick="addWater()">+100 ml</button>
+    </div>
+    <div style="text-align:center;">
+      <button class="water-undo" onclick="undoWater()">↶ Son 100ml'yi geri al</button>
+    </div>
+  </div>
+
+  <!-- UYKU -->
+  <div class="quick-section">
+    <div class="section-label">😴 Uyku</div>
+    <div style="font-size:12px; color:var(--text-dim); margin-bottom:10px;">Saatinde gördüğün dün geceki uyku süresi</div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <input id="sleepH" type="number" inputmode="numeric" placeholder="6" style="width:100%; padding:12px 6px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); color:var(--text); font-family:inherit; font-size:20px; font-weight:600; text-align:center;">
+      <span style="color:var(--text-dim);">sa</span>
+      <input id="sleepM" type="number" inputmode="numeric" placeholder="20" style="width:100%; padding:12px 6px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); color:var(--text); font-family:inherit; font-size:20px; font-weight:600; text-align:center;">
+      <span style="color:var(--text-dim);">dk</span>
+      <button onclick="saveSleep()" style="padding:14px 18px; border:none; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-family:inherit; font-size:15px;">Kaydet</button>
+    </div>
+    <div id="sleepToday" style="margin-top:10px; font-size:13px; color:var(--text-dim); text-align:center;"></div>
+  </div>
+
+  <!-- TANSİYON -->
+  <div class="quick-section">
+    <div class="section-label">🩺 Tansiyon</div>
+    <div style="display:flex; gap:8px; align-items:flex-end;">
+      <div style="flex:1;"><div style="font-size:11px; color:var(--text-dim); text-align:center; margin-bottom:4px;">Büyük</div><input id="bpSys" type="number" inputmode="numeric" placeholder="120" style="width:100%; padding:12px 6px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); color:var(--text); font-family:inherit; font-size:20px; font-weight:600; text-align:center;"></div>
+      <div style="flex:1;"><div style="font-size:11px; color:var(--text-dim); text-align:center; margin-bottom:4px;">Küçük</div><input id="bpDia" type="number" inputmode="numeric" placeholder="80" style="width:100%; padding:12px 6px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); color:var(--text); font-family:inherit; font-size:20px; font-weight:600; text-align:center;"></div>
+      <div style="flex:1;"><div style="font-size:11px; color:var(--text-dim); text-align:center; margin-bottom:4px;">Nabız</div><input id="bpPulse" type="number" inputmode="numeric" placeholder="65" style="width:100%; padding:12px 6px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); color:var(--text); font-family:inherit; font-size:20px; font-weight:600; text-align:center;"></div>
+    </div>
+    <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:var(--text-dim);"><input type="checkbox" id="bpSymptom" style="width:18px; height:18px;"> Şu an halsizim / başım dönüyor / kötü hissediyorum</label>
+    <button onclick="saveBP()" style="width:100%; margin-top:12px; padding:12px; border:none; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-family:inherit; font-size:15px;">Tansiyonu kaydet</button>
+    <div id="bpResult"></div>
+  </div>
+
+  <!-- RUH HALİ -->
+  <div class="quick-section">
+    <div class="section-label">🎯 Şu an nasılsın?</div>
+    <div class="mood-slider-wrap">
+      <div class="mood-display">
+        <div class="mood-number" id="moodNumber">0</div>
+        <div class="mood-label" id="moodLabel">Kaydırarak seç</div>
+      </div>
+      <input type="range" min="-100" max="100" value="0" step="1" class="mood-slider" id="moodSlider">
+      <div class="mood-scale">
+        <span>-5 çok kötü</span>
+        <span>0 nötr</span>
+        <span>+10 harika</span>
+      </div>
+    </div>
+
+    <div class="event-icons">
+      <button class="event-btn" data-event="coffee" onclick="toggleEvent('coffee')">
+        <span class="event-icon">☕</span>
+        <span class="event-label">Kahve</span>
+      </button>
+      <button class="event-btn" data-event="food" onclick="toggleEvent('food')">
+        <span class="event-icon">🍽️</span>
+        <span class="event-label">Yemek</span>
+      </button>
+      <button class="event-btn" data-event="sport" onclick="toggleEvent('sport')">
+        <span class="event-icon">💪</span>
+        <span class="event-label">Spor</span>
+      </button>
+      <button class="event-btn" data-event="stress" onclick="toggleEvent('stress')">
+        <span class="event-icon">😰</span>
+        <span class="event-label">Stres</span>
+      </button>
+      <button class="event-btn" data-event="sleep" onclick="toggleEvent('sleep')">
+        <span class="event-icon">😴</span>
+        <span class="event-label">Uyku</span>
+      </button>
+    </div>
+
+    <button class="detail-toggle" onclick="toggleDetail()">+ Detay ekle (zaman / not)</button>
+
+    <div class="detail-area" id="detailArea">
+      <input type="time" class="detail-time" id="detailTime" title="Zamanı değiştir">
+      <textarea class="detail-input" id="detailNote" placeholder="Not: ne hissediyorsun, ne yaptın, pik mi crash mi..."></textarea>
+    </div>
+
+    <button class="save-btn" onclick="saveMood()">KAYDET</button>
+  </div>
+
+  <!-- BUGÜNÜN GİRİŞLERİ -->
+  <div class="section-label" style="margin-left: 5px;">📋 Bugün</div>
+  <div class="today-feed" id="todayFeed"></div>
+</div>
+
+<!-- ============ EKRAN 2: GRAFİK ============ -->
+<div class="screen" id="screen-chart">
+  <div class="day-nav">
+    <button onclick="changeChartDay(-1)">◀</button>
+    <div class="current-day" id="chartDayLabel">—</div>
+    <button onclick="changeChartDay(1)">▶</button>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">Gün içi ruh hali + ilaç</div>
+    <div class="chart-subtitle">İlaç saatleri dikey çizgiler. Pik/crash deseni gözüküyor.</div>
+    <div class="chart-wrap" id="dailyArc" style="height:auto;"></div>
+  </div>
+
+  <div class="chart-container">
+    <div class="chart-title">Son 7 gün · saat saat</div>
+    <div class="chart-subtitle">Her sütun bir gün, saat yukarıdan aşağı akıyor. Dairedeki sayı o andaki puanın, yatay çizgi ilaç saati.</div>
+    <div id="weeklySvg"></div>
+  </div>
+</div>
+
+<!-- ============ EKRAN 3: TAKVİM ============ -->
+<div class="screen" id="screen-calendar">
+  <div class="calendar-nav">
+    <button class="settings-btn" onclick="changeMonth(-1)">◀ Önceki</button>
+    <div class="calendar-month" id="calendarMonth">—</div>
+    <button class="settings-btn" onclick="changeMonth(1)">Sonraki ▶</button>
+  </div>
+
+  <div style="font-size: 11px; color: var(--text-dim); text-align: center; margin-bottom: 10px;">
+    Renk = günün ortalama ruh hali · Tıkla = o günün detayı
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+
+  <div style="margin-top: 20px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; font-size: 10px;">
+    <div style="padding: 4px 8px; border-radius: 4px; background: #7a2929; color: #fff;">-5</div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: #a04545; color: #fff;">-3</div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: #c0786b; color: #fff;">-1</div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: #5a5a6e; color: #fff;">0</div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: #7fa37f; color: #0f0f1a;">+2</div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: #7fb3a0; color: #0f0f1a;">+5</div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: #a5d6b7; color: #0f0f1a;">+8</div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: #f5d7a3; color: #0f0f1a;">+10</div>
+  </div>
+</div>
+
+<!-- ============ EKRAN 4: ANALİZ ============ -->
+<div class="screen" id="screen-analyze">
+  <div class="privacy-badge">
+    <div class="privacy-dot"></div>
+    Tüm veri telefonunda. Hiçbir yere gönderilmedi.
+  </div>
+  <div id="insights"></div>
+</div>
+
+<!-- ============ EKRAN 5: AYARLAR ============ -->
+<div class="screen" id="screen-settings">
+  <div class="settings-section">
+    <div class="settings-title">🔔 Bildirimler</div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Günde 5 hatırlatma</div>
+        <div class="settings-sub">Sabah, pik, öğle, crash, akşam</div>
+      </div>
+      <button class="settings-btn primary" onclick="setupNotifications()">Aç</button>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Hatırlatma saatleri</div>
+        <div class="settings-sub">Varsayılan: 8:00 · 10:00 · 13:00 · 17:00 · 21:00</div>
+      </div>
+      <button class="settings-btn" onclick="editReminderTimes()">Düzenle</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">💾 Veri</div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Yedek al (JSON)</div>
+        <div class="settings-sub">Tüm veriyi indir, kaybolursa geri yükle</div>
+      </div>
+      <button class="settings-btn primary" onclick="exportJSON()">İndir</button>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Yedekten yükle</div>
+        <div class="settings-sub">Dikkat: mevcut veri silinir</div>
+      </div>
+      <button class="settings-btn" onclick="document.getElementById('importFile').click()">Yükle</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+    </div>
+    <div class="settings-row" style="flex-direction:column; align-items:stretch; gap:10px;">
+      <div>
+        <div class="settings-label">Doktora göster (yazdırılabilir rapor)</div>
+        <div class="settings-sub">Dil seç: raporun hepsi o dilde çıkar. Notların çevirisi tek seferde yapılır (sadece notlar internete gider).</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <select id="reportLang" onchange="setReportLang(this.value)" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2); color:var(--text); font-family:inherit;">
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="nl">🇳🇱 Nederlands</option>
+        </select>
+        <select id="reportPeriod" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--surface-2); color:var(--text); font-family:inherit;">
+          <option value="all">Tüm kayıtlar</option>
+          <option value="30">Son 30 gün</option>
+          <option value="14">Son 14 gün</option>
+        </select>
+      </div>
+      <button class="settings-btn primary" onclick="exportPrint()">Raporu hazırla</button>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Tüm veriyi sil</div>
+        <div class="settings-sub">Geri alınamaz</div>
+      </div>
+      <button class="settings-btn danger" onclick="deleteAll()">Sil</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">ℹ️ Hakkında</div>
+    <div style="font-size: 12px; color: var(--text-dim); line-height: 1.6;">
+      <strong style="color: var(--text);">One Day · Bir Gün</strong><br>
+      Mert Akyıldız için kişisel ilaç/ruh hali takip uygulaması.<br><br>
+      Veri tamamen telefonda tutulur, hiçbir sunucuya gitmez.<br>
+      Uygulama yargılamaz, uyarı vermez — sadece aynadır.<br>
+      Klinik karar için doktoruna veriyi göster.
+    </div>
+  </div>
+</div>
+
+<!-- ALT NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showScreen('today', this)">
+    <span class="nav-icon">☀️</span>
+    Bugün
+  </button>
+  <button class="nav-btn" onclick="showScreen('chart', this)">
+    <span class="nav-icon">📈</span>
+    Grafik
+  </button>
+  <button class="nav-btn" onclick="showScreen('calendar', this)">
+    <span class="nav-icon">📅</span>
+    Takvim
+  </button>
+  <button class="nav-btn" onclick="showScreen('analyze', this)">
+    <span class="nav-icon">🔍</span>
+    Analiz
+  </button>
+  <button class="nav-btn" onclick="showScreen('settings', this)">
+    <span class="nav-icon">⚙️</span>
+    Ayarlar
+  </button>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Kaydedildi</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-content">
+    <div class="modal-title" id="modalTitle">Gün detayı</div>
+    <div id="modalBody"></div>
+    <button class="modal-close" onclick="closeModal()">Kapat</button>
+  </div>
+</div>
+
+<script>
+// ============ VERİ KATMANI ============
+const STORAGE_KEY = 'oneday_data_v1';
+
+const MOOD_LABELS = {
+  '-5': 'Çok kötü · hiçbir şey istemiyorum',
+  '-4': 'Depresif · her şey zor',
+  '-3': 'Motivasyon sıfır',
+  '-2': 'Moral bozuk',
+  '-1': 'Çöküş başladı · sönüyorum',
+  '0': 'Nötr · normal',
+  '1': 'Fena değil',
+  '2': 'İyi · günlük iş yapabilirim',
+  '3': 'Verimli · odaklı',
+  '4': 'Odaklı · akıcı',
+  '5': 'Çok iyi · net kafa',
+  '6': 'Enerjik · motive',
+  '7': 'Çok motive · heyecanlı',
+  '8': 'Zirve · bahar havası',
+  '9': 'Patlama · her şey güzel',
+  '10': 'Harika · yaşam sevinci'
+};
+
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return { entries: [], settings: { lastReminderSetup: null } };
+  try {
+    return JSON.parse(raw);
+  } catch(e) {
+    return { entries: [], settings: {} };
+  }
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+let data = loadData();
+let currentEvents = new Set();
+let currentChartDate = new Date();
+let currentCalMonth = new Date();
+
+// ============ TARIH YARDIMCILAR ============
+function pad(n) { return String(n).padStart(2, '0'); }
+function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function timeStr(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function dateReadable(d) {
+  const days = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()];
+}
+function monthYear(d) {
+  const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  return months[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+// ============ EKRAN GEÇİŞİ ============
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  if (name === 'chart') renderCharts();
+  if (name === 'calendar') renderCalendar();
+  if (name === 'analyze') renderInsights();
+}
+
+// ============ UYGULAMA İÇİ ONAY / METİN KUTUSU (Chrome'un kutusu engellenebiliyor) ============
+function askConfirm(message, okLabel) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed; inset:0; background:rgba(28,34,51,0.45); z-index:9999; display:flex; align-items:center; justify-content:center; padding:24px;';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#fff; border-radius:22px; padding:22px; max-width:340px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.25); color:#1c2233; font-family:inherit;';
+    const msg = document.createElement('div');
+    msg.style.cssText = 'font-size:15px; line-height:1.5; white-space:pre-wrap; margin-bottom:18px;';
+    msg.textContent = message;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; gap:10px;';
+    const mk = (label, primary, val) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.style.cssText = 'flex:1; padding:14px; border-radius:14px; font-size:15px; font-weight:700; font-family:inherit; border:' + (primary ? 'none' : '1px solid #e4e7ee') + '; background:' + (primary ? '#8a5a0a' : '#f1f3f7') + '; color:' + (primary ? '#fff' : '#1c2233') + ';';
+      b.onclick = () => { ov.remove(); resolve(val); };
+      return b;
+    };
+    row.appendChild(mk('Vazgeç', false, false));
+    row.appendChild(mk(okLabel || 'Evet', true, true));
+    box.appendChild(msg); box.appendChild(row); ov.appendChild(box);
+    document.body.appendChild(ov);
+  });
+}
+
+function askText(title, initial) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed; inset:0; background:rgba(28,34,51,0.45); z-index:9999; display:flex; align-items:center; justify-content:center; padding:24px;';
+    const box = document.createElement('div');
+    box.style.cssText = 'background:#fff; border-radius:22px; padding:22px; max-width:340px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.25); color:#1c2233; font-family:inherit;';
+    const t = document.createElement('div');
+    t.style.cssText = 'font-size:15px; font-weight:700; margin-bottom:10px;';
+    t.textContent = title;
+    const ta = document.createElement('textarea');
+    ta.value = initial || '';
+    ta.rows = 4;
+    ta.style.cssText = 'width:100%; padding:12px; border:1px solid #e4e7ee; border-radius:12px; font-size:15px; font-family:inherit; background:#f1f3f7; color:#1c2233; box-sizing:border-box;';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; gap:10px; margin-top:14px;';
+    const mk = (label, primary, fn) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.style.cssText = 'flex:1; padding:14px; border-radius:14px; font-size:15px; font-weight:700; font-family:inherit; border:' + (primary ? 'none' : '1px solid #e4e7ee') + '; background:' + (primary ? '#8a5a0a' : '#f1f3f7') + '; color:' + (primary ? '#fff' : '#1c2233') + ';';
+      b.onclick = () => { ov.remove(); resolve(fn()); };
+      return b;
+    };
+    row.appendChild(mk('Vazgeç', false, () => null));
+    row.appendChild(mk('Kaydet', true, () => ta.value));
+    box.appendChild(t); box.appendChild(ta); box.appendChild(row); ov.appendChild(box);
+    document.body.appendChild(ov);
+    setTimeout(() => ta.focus(), 50);
+  });
+}
+
+// ============ İLAÇ KAYDI ============
+function addMedWater(medId, ts) {
+  data.entries.push({
+    id: 'e_' + Date.now() + '_w' + Math.random().toString(36).slice(2,8),
+    ts, type: 'water', amount: 100, linkedTo: medId
+  });
+}
+
+function takeMed(name, dose, btnKey) {
+  const now = new Date();
+  const entry = {
+    id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    ts: now.toISOString(),
+    type: 'medication',
+    medication: { name, dose, unit: 'mg' }
+  };
+  data.entries.push(entry);
+  addMedWater(entry.id, entry.ts);
+  saveData(data);
+  showToast(dose + 'mg + 100 ml su kaydedildi · ' + timeStr(now));
+  updateMedButtonStates();
+  updateWaterDisplay();
+  renderTodayFeed();
+}
+
+function addManualMed() {
+  const t = document.getElementById('manualMedTime').value;
+  if (!t) { showToast('Önce saati seç'); return; }
+  const dose = parseInt(document.getElementById('manualMedDose').value);
+  const [h, m] = t.split(':').map(Number);
+  const d = new Date(); d.setHours(h, m, 0, 0);
+  const medEntry = {
+    id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    ts: d.toISOString(),
+    type: 'medication',
+    medication: { name: 'Methylphenidat retard', dose, unit: 'mg' }
+  };
+  data.entries.push(medEntry);
+  addMedWater(medEntry.id, medEntry.ts);
+  saveData(data);
+  showToast(dose + 'mg + 100 ml su eklendi · ' + t);
+  updateMedButtonStates();
+  updateWaterDisplay();
+  renderTodayFeed();
+}
+
+function updateMedButtonStates() {
+  const today = dateKey(new Date());
+  const todayEntries = data.entries.filter(e => dateKey(new Date(e.ts)) === today && e.type === 'medication');
+  const has20 = todayEntries.some(e => e.medication.dose === 20);
+  const has10 = todayEntries.some(e => e.medication.dose === 10);
+  document.querySelector('[data-med="MPH20"]').classList.toggle('taken', has20);
+  document.querySelector('[data-med="MPH10"]').classList.toggle('taken', has10);
+}
+
+// ============ UYKU ============
+function fmtSleep(min) { return Math.floor(min/60) + ' sa ' + (min%60) + ' dk'; }
+function todaySleep() {
+  const k = dateKey(new Date());
+  return data.entries.find(e => e.type === 'sleep' && dateKey(new Date(e.ts)) === k);
+}
+function updateSleepDisplay() {
+  const el = document.getElementById('sleepToday');
+  if (!el) return;
+  const e = todaySleep();
+  el.textContent = e ? 'Bugün kayıtlı: ' + fmtSleep(e.minutes) + ' (tekrar girersen değişir)' : 'Bugün için henüz girilmedi';
+}
+function saveSleep() {
+  const h = parseInt(document.getElementById('sleepH').value) || 0;
+  const m = parseInt(document.getElementById('sleepM').value) || 0;
+  const total = h * 60 + m;
+  if (m > 59 || total < 30 || total > 960) { showToast('Süreyi kontrol et (30 dk – 16 sa)'); return; }
+  const k = dateKey(new Date());
+  data.entries = data.entries.filter(e => !(e.type === 'sleep' && dateKey(new Date(e.ts)) === k));
+  data.entries.push({ id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2,8), ts: new Date().toISOString(), type: 'sleep', minutes: total });
+  saveData(data);
+  document.getElementById('sleepH').value = ''; document.getElementById('sleepM').value = '';
+  showToast('Uyku kaydedildi · ' + fmtSleep(total));
+  updateSleepDisplay();
+  renderTodayFeed();
+}
+
+// ============ TANSİYON ============
+function classifyBP(sys, dia) {
+  const lv = (sys < 100 || dia < 60) ? -1
+    : (sys < 120 && dia < 80) ? 0
+    : (sys < 130 && dia < 85) ? 1
+    : (sys < 140 && dia < 90) ? 2
+    : (sys < 160 && dia < 100) ? 3
+    : (sys < 180 && dia < 110) ? 4 : 5;
+  const names = {'-1':['Düşük tarafta','#4a8fa6'],0:['İdeal','#4f8a73'],1:['Normal','#4f8a73'],2:['Yüksek-normal (sınırda)','#c98a3d'],3:['Hafif yüksek (Evre 1)','#d9826f'],4:['Yüksek (Evre 2)','#d9826f'],5:['Çok yüksek (Evre 3)','#b03a2e']};
+  return { lv, label: names[lv][0], color: names[lv][1] };
+}
+function classifyPulse(p) {
+  if (!p) return null;
+  if (p < 60) return { label: 'dinlenme nabzı yavaş', color: '#4a8fa6' };
+  if (p <= 100) return { label: 'normal', color: '#4f8a73' };
+  return { label: 'hızlı', color: '#d9826f' };
+}
+
+function bpContext(entryTs) {
+  const t0 = new Date(entryTs), key = dateKey(t0);
+  const today = data.entries.filter(e => dateKey(new Date(e.ts)) === key && new Date(e.ts) <= t0);
+  const lines = [];
+  const meds = today.filter(e => e.type === 'medication').sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  if (meds.length) {
+    const mins = Math.round((t0 - new Date(meds[0].ts)) / 60000);
+    lines.push('💊 Son ilaçtan beri: ' + Math.floor(mins/60) + ' sa ' + (mins%60) + ' dk (' + meds[0].medication.dose + ' mg)');
+  } else lines.push('💊 Bugün ilaç kaydı yok');
+  const water = today.filter(e => e.type === 'water').reduce((a,e)=>a+(e.amount||100),0);
+  lines.push('💧 Bugün su: ' + water + ' ml');
+  const food = today.filter(e => e.type === 'mood' && (e.events||[]).includes('food')).sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  lines.push(food.length ? '🍽️ Son yemek kaydı: ' + timeStr(new Date(food[0].ts)) : '🍽️ Bugün yemek kaydı yok');
+  const coffee = today.filter(e => e.type === 'mood' && (e.events||[]).includes('coffee')).length;
+  lines.push(coffee ? '☕ Bugün kahve kaydı: ' + coffee : '☕ Bugün kahve kaydı yok');
+  const moods = today.filter(e => e.type === 'mood').sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  if (moods.length) lines.push('🎯 Son ruh hali: ' + (moods[0].mood>0?'+':'') + moods[0].mood + ' (' + timeStr(new Date(moods[0].ts)) + ')');
+  return lines;
+}
+
+function bpResultHtml(e) {
+  const c = classifyBP(e.sys, e.dia);
+  const pc = classifyPulse(e.pulse);
+  let h = `<div style="margin-top:14px; padding:14px; background:var(--surface-2); border-radius:16px;">
+    <div style="font-size:26px; font-weight:700; color:${c.color};">${e.sys}/${e.dia}${e.pulse ? ' <span style="font-size:15px; color:var(--text-dim); font-weight:500;">· nabız ' + e.pulse + '</span>' : ''}</div>
+    <div style="font-size:14px; margin-top:2px; color:${c.color}; font-weight:600;">${c.label}${pc ? ' · <span style="color:' + pc.color + '">' + pc.label + '</span>' : ''}</div>`;
+  if (e.symptom) {
+    if (c.lv >= 0 && c.lv <= 3) h += `<div style="margin-top:10px; font-size:13px;">Şikayetin var ama tansiyon bu aralıkta. Şikayet için aşağıdaki diğer kayıtlar ipucu verebilir:</div>`;
+    else if (c.lv === -1) h += `<div style="margin-top:10px; font-size:13px;">Düşük tansiyon halsizlik ve baş dönmesiyle birlikte görülebilir. Aşağıda su ve yemek kaydına bak:</div>`;
+    else h += `<div style="margin-top:10px; font-size:13px;">Tansiyon yüksek aralıkta ve şikayetin var. Aşağıdaki kayıtlara bak:</div>`;
+  }
+  if (e.sys - e.dia < 25) h += `<div style="margin-top:10px; font-size:13px; color:#c98a3d;">Büyük ve küçük değer birbirine çok yakın, bu nadir görülür. Sayıları cihazdan tekrar kontrol et, 5 dakika dinlenip yeniden ölç.</div>`;
+  h += `<div style="margin-top:10px; font-size:12px; color:var(--text-dim); line-height:1.7;">${bpContext(e.ts).join('<br>')}</div>`;
+  if ((e.sys >= 180 || e.dia >= 110) || (e.symptom && (e.sys < 90 || e.dia < 55))) {
+    h += `<div style="margin-top:10px; font-size:12px; color:#b03a2e;">Bu değer şikayetle birlikteyse bir sağlık çalışanına ulaşmak gerekir.</div>`;
+  }
+  h += `<div style="margin-top:8px; font-size:11px; color:var(--text-dim);">Aralıklar Alman/Avrupa hipertansiyon sınıflamasına göre, dinlenme ölçümü içindir.</div></div>`;
+  return h;
+}
+
+async function saveBP() {
+  const sys = parseInt(document.getElementById('bpSys').value);
+  const dia = parseInt(document.getElementById('bpDia').value);
+  const pulse = parseInt(document.getElementById('bpPulse').value) || null;
+  if (!sys || !dia || sys < 50 || sys > 260 || dia < 30 || dia > 160 || dia >= sys) { showToast('Değerleri kontrol et (büyük > küçük)'); return; }
+  if (sys - dia < 25 || sys - dia > 100) {
+    if (!(await askConfirm(sys + '/' + dia + ' girdin. Büyük ile küçük arasındaki fark (' + (sys - dia) + ') alışılmadık. Cihazın ekranındaki sayıları doğru yazdın mı? Yine de kaydedeyim mi?', 'Kaydet'))) return;
+  }
+  const e = {
+    id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    ts: new Date().toISOString(), type: 'bp', sys, dia, pulse,
+    symptom: document.getElementById('bpSymptom').checked
+  };
+  data.entries.push(e);
+  saveData(data);
+  document.getElementById('bpResult').innerHTML = bpResultHtml(e);
+  ['bpSys','bpDia','bpPulse'].forEach(i => document.getElementById(i).value = '');
+  document.getElementById('bpSymptom').checked = false;
+  showToast('Tansiyon kaydedildi');
+  renderTodayFeed();
+}
+
+function bpFeedLine(e) {
+  const c = classifyBP(e.sys, e.dia);
+  return `${e.sys}/${e.dia}${e.pulse ? ' · ' + e.pulse + ' bpm' : ''} <span style="color:${c.color}; font-size:12px;">${c.label}</span>${e.symptom ? ' <span style="font-size:12px; color:var(--text-dim);">· şikayet var</span>' : ''}`;
+}
+
+// ============ SU ============
+const WATER_GOAL_ML = 2000;
+
+function addWater() {
+  const now = new Date();
+  const entry = {
+    id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    ts: now.toISOString(),
+    type: 'water',
+    amount: 100
+  };
+  data.entries.push(entry);
+  saveData(data);
+  updateWaterDisplay();
+  renderTodayFeed();
+  // Küçük görsel feedback, toast gösterme (çok sık basacak)
+}
+
+function undoWater() {
+  const today = dateKey(new Date());
+  const waters = data.entries
+    .filter(e => dateKey(new Date(e.ts)) === today && e.type === 'water')
+    .sort((a,b) => new Date(b.ts) - new Date(a.ts));
+  if (waters.length === 0) {
+    showToast('Bugün su girişi yok');
+    return;
+  }
+  const last = waters[0];
+  data.entries = data.entries.filter(e => e.id !== last.id);
+  saveData(data);
+  updateWaterDisplay();
+  renderTodayFeed();
+  showToast('100 ml geri alındı');
+}
+
+function todayWaterTotal() {
+  const today = dateKey(new Date());
+  return data.entries
+    .filter(e => dateKey(new Date(e.ts)) === today && e.type === 'water')
+    .reduce((sum, e) => sum + (e.amount || 100), 0);
+}
+
+function updateWaterDisplay() {
+  const total = todayWaterTotal();
+  const pct = Math.min(100, Math.round((total / WATER_GOAL_ML) * 100));
+  const el = document.getElementById('waterTotal');
+  const goalEl = document.getElementById('waterGoal');
+  const fillEl = document.getElementById('waterBarFill');
+  if (el) el.textContent = total;
+  if (goalEl) goalEl.textContent = `Hedef: ${WATER_GOAL_ML} ml · ${pct}%`;
+  if (fillEl) fillEl.style.width = pct + '%';
+}
+
+// ============ RUH HALİ ============
+const moodSlider = document.getElementById('moodSlider');
+const moodNumber = document.getElementById('moodNumber');
+const moodLabel = document.getElementById('moodLabel');
+
+function moodColor(v) {
+  if (v <= -3) return '#b03a2e';
+  if (v <= -1) return '#d9826f';
+  if (v === 0) return '#9aa1b2';
+  if (v <= 4) return '#4f8a73';
+  if (v <= 7) return '#6fb08f';
+  return '#d9961f';
+}
+
+// Slider ortası = 0 (nötr). Sol yarı -5..0, sağ yarı 0..+10
+function sliderToMood(p) { return p < 0 ? Math.round(p / 100 * 5) : Math.round(p / 100 * 10); }
+function moodToSlider(v) { return v < 0 ? v / 5 * 100 : v / 10 * 100; }
+
+moodSlider.addEventListener('input', (e) => {
+  const v = sliderToMood(parseInt(e.target.value));
+  moodSlider.value = moodToSlider(v);   // en yakın tam puana oturt
+  moodNumber.textContent = (v > 0 ? '+' : '') + v;
+  moodLabel.textContent = MOOD_LABELS[v] || '';
+  moodNumber.style.color = moodColor(v);
+});
+
+function toggleEvent(evName) {
+  const btn = document.querySelector('[data-event="' + evName + '"]');
+  if (currentEvents.has(evName)) {
+    currentEvents.delete(evName);
+    btn.classList.remove('active');
+  } else {
+    currentEvents.add(evName);
+    btn.classList.add('active');
+  }
+}
+
+function toggleDetail() {
+  const area = document.getElementById('detailArea');
+  area.classList.toggle('open');
+  if (area.classList.contains('open')) {
+    document.getElementById('detailTime').value = timeStr(new Date());
+  }
+}
+
+function saveMood() {
+  const value = sliderToMood(parseInt(moodSlider.value));
+  const note = document.getElementById('detailNote').value.trim();
+  const customTime = document.getElementById('detailTime').value;
+
+  let ts = new Date();
+  if (customTime && document.getElementById('detailArea').classList.contains('open')) {
+    const [h, m] = customTime.split(':');
+    ts.setHours(parseInt(h), parseInt(m), 0, 0);
+  }
+
+  const entry = {
+    id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    ts: ts.toISOString(),
+    type: 'mood',
+    mood: value,
+    events: Array.from(currentEvents),
+    note: note || undefined
+  };
+  data.entries.push(entry);
+  saveData(data);
+  showToast('Ruh hali ' + (value>0?'+':'') + value + ' kaydedildi');
+
+  // Reset
+  moodSlider.value = 0;
+  moodNumber.textContent = '0';
+  moodLabel.textContent = 'Kaydırarak seç';
+  moodNumber.style.color = '';
+  currentEvents.clear();
+  document.querySelectorAll('.event-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('detailNote').value = '';
+  document.getElementById('detailArea').classList.remove('open');
+
+  renderTodayFeed();
+}
+
+// ============ BUGÜN FEED ============
+function renderTodayFeed() {
+  const today = dateKey(new Date());
+  const todayEntries = data.entries
+    .filter(e => dateKey(new Date(e.ts)) === today)
+    .sort((a, b) => new Date(b.ts) - new Date(a.ts));
+
+  const feed = document.getElementById('todayFeed');
+
+  if (todayEntries.length === 0) {
+    feed.innerHTML = '<div style="text-align:center; color: var(--text-dim); padding: 30px 20px; font-size:13px;">Bugün henüz giriş yok</div>';
+    updateTodayStatus(0);
+    return;
+  }
+
+  // Water'ları ayır ve toplu göster (çok fazla giriş olacak çünkü)
+  const waterEntries = todayEntries.filter(e => e.type === 'water');
+  const otherEntries = todayEntries.filter(e => e.type !== 'water');
+  const totalWater = waterEntries.reduce((s,e)=>s+(e.amount||100),0);
+
+  let waterSummary = '';
+  if (waterEntries.length > 0) {
+    const lastWater = waterEntries[0]; // en yeni
+    const lastT = new Date(lastWater.ts);
+    const lastTime = pad(lastT.getHours())+':'+pad(lastT.getMinutes());
+    waterSummary = `
+      <div class="feed-entry" style="border-left-color:#4a8fa6;">
+        <div class="feed-time">${lastTime}</div>
+        <div class="feed-content">💧 Bugün toplam: <strong style="color:#4a8fa6;">${totalWater} ml</strong> (${waterEntries.length}×100ml)</div>
+      </div>`;
+  }
+
+  feed.innerHTML = waterSummary + otherEntries.map(e => {
+    const t = new Date(e.ts);
+    const timeStr = pad(t.getHours()) + ':' + pad(t.getMinutes());
+
+    if (e.type === 'sleep') {
+      return `
+        <div class="feed-entry" style="border-left-color:#7a86b8;">
+          <div class="feed-time">${timeStr}</div>
+          <div class="feed-content">😴 Uyku: ${fmtSleep(e.minutes)}</div>
+          <button class="feed-delete" onclick="deleteEntry('${e.id}')">×</button>
+        </div>`;
+    }
+    if (e.type === 'bp') {
+      return `
+        <div class="feed-entry" style="border-left-color:#4a8fa6;">
+          <div class="feed-time">${timeStr}</div>
+          <div class="feed-content">🩺 ${bpFeedLine(e)}</div>
+          <button class="feed-delete" onclick="deleteEntry('${e.id}')">×</button>
+        </div>`;
+    }
+    if (e.type === 'medication') {
+      return `
+        <div class="feed-entry med">
+          <div class="feed-time">${timeStr}</div>
+          <div class="feed-content">💊 ${e.medication.dose}mg ${e.medication.name}</div>
+          <button class="feed-delete" onclick="deleteEntry('${e.id}')">×</button>
+        </div>`;
+    } else if (e.type === 'mood') {
+      const eventsStr = (e.events && e.events.length)
+        ? ' · ' + e.events.map(ev => ({coffee:'☕',food:'🍽️',sport:'💪',stress:'😰',sleep:'😴',water:'💧'})[ev]).join(' ')
+        : '';
+      const noteStr = noteBlock(e);
+      return `
+        <div class="feed-entry mood">
+          <div class="feed-time">${timeStr}</div>
+          <div class="feed-content">
+            <span class="feed-mood-num" style="color:${moodColor(e.mood)}">${e.mood>0?'+':''}${e.mood}</span>${eventsStr}
+            ${noteStr}
+          </div>
+          <button class="feed-delete" onclick="deleteEntry('${e.id}')">×</button>
+        </div>`;
+    }
+    return '';
+  }).join('');
+
+  updateTodayStatus(todayEntries.length);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+function updateTodayStatus(count) {
+  document.getElementById('todayStatus').textContent = count + ' giriş';
+}
+
+const LANG_NAMES = {tr:'Türkçe', de:'Deutsch', en:'English', nl:'Nederlands'};
+const LANG_FLAGS = {tr:'🇹🇷', de:'🇩🇪', en:'🇬🇧', nl:'🇳🇱'};
+function getReportLang() { return (data.settings && data.settings.reportLang) || 'de'; }
+function setReportLang(v) {
+  data.settings = data.settings || {};
+  data.settings.reportLang = v;
+  saveData(data);
+  renderTodayFeed();
+}
+function noteTr(e, lang) {
+  if (lang === 'tr') return '';
+  if (e.tr && e.tr[lang]) return e.tr[lang];
+  if (lang === 'de' && e.noteDe) return e.noteDe;   // eski kayıtlar
+  return '';
+}
+
+function noteBlock(e) {
+  const lang = getReportLang();
+  const btn = 'background:none; border:1px solid var(--border); border-radius:8px; padding:2px 8px; font-size:12px; color:var(--text-dim); margin-right:6px; font-family:inherit;';
+  let h = '<div style="margin-top:4px;">';
+  if (e.note) {
+    h += `<div style="font-size:12px; color:var(--text-dim);">${escapeHtml(e.note)}</div>`;
+    const t = noteTr(e, lang);
+    if (t) h += `<div style="font-size:12px; color:var(--accent); font-style:italic;">${LANG_FLAGS[lang]} ${escapeHtml(t)}</div>`;
+  }
+  h += `<div style="margin-top:5px;"><button style="${btn}" onclick="editNote('${e.id}')">✎ ${e.note ? 'Notu düzelt' : 'Not ekle'}</button>`;
+  if (e.note && lang !== 'tr') h += `<button style="${btn}" onclick="translateNote('${e.id}')">🌐 ${LANG_FLAGS[lang]} ${noteTr(e, lang) ? 'Yeniden çevir' : 'Çevir'}</button>`;
+  h += '</div></div>';
+  return h;
+}
+
+function refreshAfterNote() {
+  renderTodayFeed();
+  if (lastDetailKey && document.getElementById('modal').classList.contains('show')) showDayDetail(lastDetailKey);
+}
+
+async function editNote(id) {
+  const e = data.entries.find(x => x.id === id);
+  if (!e) return;
+  const v = await askText('Notu düzenle', e.note || '');
+  if (v === null) return;
+  e.note = v.trim();
+  delete e.noteDe; delete e.tr;   // metin değişti, eski çeviriler geçersiz
+  saveData(data);
+  refreshAfterNote();
+  showToast('Not güncellendi');
+}
+
+// Tek bir metni çevirir; hata olursa null döner
+async function translateText(text, lang) {
+  try {
+    const r = await fetch('https://api.mymemory.translated.net/get?langpair=tr|' + lang + '&q=' + encodeURIComponent(text.slice(0, 450)));
+    const j = await r.json();
+    const t = j && j.responseData && j.responseData.translatedText;
+    if (!t || /MYMEMORY WARNING|QUERY LENGTH/i.test(t) || (j.responseStatus && Number(j.responseStatus) !== 200)) return null;
+    return t;
+  } catch (err) { return null; }
+}
+
+async function translateNote(id) {
+  const e = data.entries.find(x => x.id === id);
+  const lang = getReportLang();
+  if (!e || !e.note || lang === 'tr') return;
+  if (!(await askConfirm('Bu not (sadece bu metin) çeviri servisine internetten gönderilecek:\n\n"' + e.note + '"', 'Gönder'))) return;
+  showToast('Çevriliyor…');
+  const t = await translateText(e.note, lang);
+  if (!t) { showToast('Çeviri olmadı (internet/limit)'); return; }
+  e.tr = e.tr || {};
+  e.tr[lang] = t;
+  saveData(data);
+  refreshAfterNote();
+  showToast('Çevrildi');
+}
+
+async function deleteEntry(id) {
+  const entry = data.entries.find(e => e.id === id);
+  const linked = data.entries.some(e => e.linkedTo === id);
+  const msg = (entry && entry.type === 'medication' && linked)
+    ? 'Bu ilaç kaydı ve onunla eklenen 100 ml su silinecek. Devam?'
+    : 'Bu girişi sil?';
+  if (!(await askConfirm(msg, 'Sil'))) return;
+  data.entries = data.entries.filter(e => e.id !== id && e.linkedTo !== id);
+  saveData(data);
+  renderTodayFeed();
+  updateMedButtonStates();
+  updateWaterDisplay();
+  updateSleepDisplay();
+  if (lastDetailKey && document.getElementById('modal').classList.contains('show')) showDayDetail(lastDetailKey);
+}
+
+// ============ TOAST ============
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ============ GRAFIK ============
+let dailyChartInstance = null;
+let weeklyChartInstance = null;
+
+function changeChartDay(delta) {
+  currentChartDate.setDate(currentChartDate.getDate() + delta);
+  renderCharts();
+}
+
+function renderCharts() {
+  document.getElementById('chartDayLabel').textContent = dateReadable(currentChartDate);
+
+  // Günlük: 0-23 saat arası noktalar
+  const dayKey = dateKey(currentChartDate);
+  const dayEntries = data.entries.filter(e => dateKey(new Date(e.ts)) === dayKey);
+
+  const moodPoints = dayEntries
+    .filter(e => e.type === 'mood')
+    .map(e => {
+      const t = new Date(e.ts);
+      return { x: t.getHours() + t.getMinutes()/60, y: e.mood };
+    });
+
+  const medLines = dayEntries
+    .filter(e => e.type === 'medication')
+    .map(e => {
+      const t = new Date(e.ts);
+      return { x: t.getHours() + t.getMinutes()/60, dose: e.medication.dose };
+    });
+
+  // ---------- Zarif günlük eğri (SVG) ----------
+  const waterEntries = dayEntries.filter(e => e.type === 'water');
+  const waterTotal = waterEntries.reduce((a,e)=>a+(e.amount||100),0);
+  const isTodayView = dayKey === dateKey(new Date());
+  const nowH = new Date().getHours() + new Date().getMinutes()/60;
+
+  moodPoints.sort((a,b)=>a.x-b.x);
+  const allX = moodPoints.map(p=>p.x).concat(medLines.map(m=>m.x));
+  let xMin = 6, xMax = 22;
+  if (allX.length) {
+    const lo = Math.min(...allX), hi = Math.max(...allX);
+    xMin = Math.max(0, Math.floor(lo) - 2);
+    xMax = Math.min(24, Math.ceil(hi) + 3);
+    if (xMax - xMin < 10) { xMin = Math.max(0, Math.min(xMin, 24-10)); xMax = xMin + 10; }
+  }
+  const W = 340, H = 250, L = 14, R = 14, T = 44, B = 30;
+  const X = h => L + (h - xMin) / (xMax - xMin) * (W - L - R);
+  const Y = v => T + (10 - v) / 15 * (H - T - B);
+
+  // monoton kübik eğri
+  function smoothPath(pts) {
+    if (pts.length < 2) return '';
+    const n = pts.length, d = [], m = [];
+    for (let i = 0; i < n-1; i++) d[i] = (pts[i+1].y - pts[i].y) / ((pts[i+1].x - pts[i].x) || 1e-6);
+    m[0] = d[0]; m[n-1] = d[n-2];
+    for (let i = 1; i < n-1; i++) m[i] = d[i-1]*d[i] <= 0 ? 0 : (d[i-1]+d[i])/2;
+    let path = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < n-1; i++) {
+      const dx = (pts[i+1].x - pts[i].x) / 3;
+      path += ` C${(pts[i].x+dx).toFixed(1)},${(pts[i].y+m[i]*dx).toFixed(1)} ${(pts[i+1].x-dx).toFixed(1)},${(pts[i+1].y-m[i+1]*dx).toFixed(1)} ${pts[i+1].x.toFixed(1)},${pts[i+1].y.toFixed(1)}`;
+    }
+    return path;
+  }
+
+  const pts = moodPoints.map(p => ({ x: X(p.x), y: Y(p.y), v: p.y, h: p.x }));
+  const curve = smoothPath(pts);
+  const baseY = Y(0);
+  const step = (xMax - xMin) > 12 ? 2 : 1;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block; overflow:visible;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="arcFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e0a93b" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#e0a93b" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="glow"><stop offset="0%" stop-color="#8a5a0a" stop-opacity="0.35"/><stop offset="100%" stop-color="#8a5a0a" stop-opacity="0"/></radialGradient>
+    </defs>`;
+
+  // sıfır çizgisi + saat etiketleri
+  svg += `<line x1="${L}" x2="${W-R}" y1="${baseY}" y2="${baseY}" stroke="#d6d9e2" stroke-width="1"/>`;
+  svg += `<text x="${W-R}" y="${baseY-5}" text-anchor="end" font-size="9" fill="#9aa1b2">nötr 0</text>`;
+  for (let h = Math.ceil(xMin); h <= xMax; h += step) {
+    svg += `<text x="${X(h)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#9aa1b2">${h}:00</text>`;
+  }
+
+  // ilaç işaretleri
+  medLines.forEach(m => {
+    const x = X(m.x);
+    const col = m.dose === 20 ? '#4f8a73' : '#4a8fa6';
+    const tm = pad(Math.floor(m.x)) + ':' + pad(Math.round((m.x - Math.floor(m.x))*60));
+    svg += `<line x1="${x}" x2="${x}" y1="${T-6}" y2="${H-B}" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>`;
+    svg += `<rect x="${x-26}" y="8" width="52" height="22" rx="11" fill="${col}"/>`;
+    svg += `<text x="${x}" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">💊 ${m.dose}mg</text>`;
+  });
+
+  if (pts.length >= 2) {
+    const last = pts[pts.length-1], first = pts[0];
+    svg += `<path d="${curve} L${last.x},${H-B} L${first.x},${H-B} Z" fill="url(#arcFill)"/>`;
+    // şu andan sonrası soluk
+    if (isTodayView && nowH > xMin && nowH < xMax) {
+      const nx = X(nowH);
+      svg += `<clipPath id="cPast"><rect x="0" y="0" width="${nx}" height="${H}"/></clipPath><clipPath id="cFuture"><rect x="${nx}" y="0" width="${W-nx}" height="${H}"/></clipPath>`;
+      svg += `<path d="${curve}" fill="none" stroke="#8a5a0a" stroke-width="2.6" stroke-linecap="round" clip-path="url(#cPast)"/>`;
+      svg += `<path d="${curve}" fill="none" stroke="#c9bba0" stroke-width="2.2" stroke-linecap="round" clip-path="url(#cFuture)"/>`;
+    } else {
+      svg += `<path d="${curve}" fill="none" stroke="#8a5a0a" stroke-width="2.6" stroke-linecap="round"/>`;
+    }
+  }
+
+  // noktalar + değerler
+  pts.forEach((p, i) => {
+    const isLast = i === pts.length - 1;
+    if (isLast) {
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="26" fill="url(#glow)"/>`;
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="8" fill="#8a5a0a" stroke="#fff" stroke-width="3"/>`;
+    } else {
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${moodColor(p.v)}" stroke="#fff" stroke-width="2"/>`;
+    }
+    svg += `<text x="${p.x}" y="${p.y - (isLast?16:11)}" text-anchor="middle" font-size="11" font-weight="700" fill="${moodColor(p.v)}">${p.v>0?'+':''}${p.v}</text>`;
+  });
+  svg += `</svg>`;
+
+  // alt satır: su
+  let footer = '';
+  if (waterTotal > 0) {
+    const pct = Math.min(100, Math.round(waterTotal / WATER_GOAL_ML * 100));
+    footer = `<div style="display:flex; align-items:center; gap:10px; margin-top:10px; font-size:12px; color:var(--text-dim);">
+      <span>💧 ${waterTotal} ml</span>
+      <div style="flex:1; height:6px; background:#e4f0fa; border-radius:3px; overflow:hidden;"><div style="width:${pct}%; height:100%; background:#4a8fa6;"></div></div>
+      <span>${pct}%</span></div>`;
+  }
+  let hint = '';
+  if (moodPoints.length === 0) hint = 'Bu gün için henüz ruh hali girişi yok.';
+  else if (moodPoints.length < 3) hint = 'Birkaç giriş daha eklenince akıcı bir eğri çıkacak.';
+  if (hint) footer += `<div style="text-align:center; font-size:12px; color:var(--text-dim); margin-top:8px;">${hint}</div>`;
+  document.getElementById('dailyArc').innerHTML = svg + footer;
+
+  // --- Son 7 gün: dikey zaman şeridi (her sütun bir gün, saat yukarıdan aşağı akar) ---
+  const days7 = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(currentChartDate);
+    d.setDate(d.getDate() - i);
+    days7.push(d);
+  }
+  const wk = days7.map(d => {
+    const key = dateKey(d);
+    const es = data.entries.filter(e => dateKey(new Date(e.ts)) === key);
+    const hr = e => { const t = new Date(e.ts); return t.getHours() + t.getMinutes()/60; };
+    return {
+      d, key,
+      moods: es.filter(e => e.type === 'mood').map(e => ({ h: hr(e), v: e.mood })).sort((a,b)=>a.h-b.h),
+      meds: es.filter(e => e.type === 'medication').map(e => ({ h: hr(e), dose: e.medication.dose }))
+    };
+  });
+  const allH = [];
+  wk.forEach(w => { w.moods.forEach(m => allH.push(m.h)); w.meds.forEach(m => allH.push(m.h)); });
+  const weeklyEl = document.getElementById('weeklySvg');
+  if (allH.length === 0) {
+    weeklyEl.innerHTML = '<div style="text-align:center; color:var(--text-dim); font-size:13px; padding:40px 10px;">Bu hafta için henüz kayıt yok.</div>';
+  } else {
+    let hMin = Math.floor(Math.min(...allH)) - 1, hMax = Math.ceil(Math.max(...allH)) + 1;
+    hMin = Math.max(0, hMin); hMax = Math.min(24, hMax);
+    if (hMax - hMin < 10) { hMin = Math.max(0, Math.min(hMin, 24 - 10)); hMax = hMin + 10; }
+    const W = 340, LM = 38, RM = 6, TM = 46, PX = 30;
+    const H = TM + (hMax - hMin) * PX + 12;
+    const colW = (W - LM - RM) / 7;
+    const Yh = h => TM + (h - hMin) * PX;
+    const names = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+    const todayKey = dateKey(new Date());
+    let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;" xmlns="http://www.w3.org/2000/svg"><defs>`;
+    wk.forEach((w, i) => {
+      if (w.moods.length >= 2) {
+        const y0 = Yh(w.moods[0].h), y1 = Yh(w.moods[w.moods.length-1].h);
+        g += `<linearGradient id="wg${i}" x1="0" y1="${y0}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse">`;
+        w.moods.forEach(m => {
+          const off = y1 === y0 ? 0 : (Yh(m.h) - y0) / (y1 - y0);
+          g += `<stop offset="${off.toFixed(3)}" stop-color="${moodColor(m.v)}"/>`;
+        });
+        g += `</linearGradient>`;
+      }
+    });
+    g += `</defs>`;
+    // saat çizgileri
+    const hstep = (hMax - hMin) > 12 ? 2 : 1;
+    for (let h = Math.ceil(hMin); h <= hMax; h += hstep) {
+      g += `<line x1="${LM-4}" x2="${W-RM}" y1="${Yh(h)}" y2="${Yh(h)}" stroke="#e9ecf2" stroke-width="1"/>`;
+      g += `<text x="${LM-8}" y="${Yh(h)+3}" text-anchor="end" font-size="10" fill="#9aa1b2">${h}:00</text>`;
+    }
+    wk.forEach((w, i) => {
+      const cx = LM + colW * i + colW / 2;
+      const isToday = w.key === todayKey;
+      g += `<text x="${cx}" y="16" text-anchor="middle" font-size="10" fill="${isToday ? '#8a5a0a' : '#6b7385'}" font-weight="${isToday ? 700 : 500}">${names[w.d.getDay()]}</text>`;
+      g += `<text x="${cx}" y="30" text-anchor="middle" font-size="12" fill="${isToday ? '#8a5a0a' : '#1c2233'}" font-weight="700">${w.d.getDate()}</text>`;
+      g += `<rect x="${cx-10}" y="${TM-6}" width="20" height="${(hMax-hMin)*PX+12}" rx="10" fill="${isToday ? '#fbf1dc' : '#f4f6f9'}"/>`;
+      if (w.moods.length >= 2) {
+        const y0 = Yh(w.moods[0].h), y1 = Yh(w.moods[w.moods.length-1].h);
+        g += `<rect x="${cx-5}" y="${y0}" width="10" height="${Math.max(2, y1-y0)}" rx="5" fill="url(#wg${i})" opacity="0.55"/>`;
+      }
+      w.meds.forEach(m => {
+        const col = m.dose === 20 ? '#4f8a73' : '#4a8fa6';
+        g += `<line x1="${cx-14}" x2="${cx+14}" y1="${Yh(m.h)}" y2="${Yh(m.h)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
+      });
+      w.moods.forEach(m => {
+        g += `<circle cx="${cx}" cy="${Yh(m.h)}" r="8.5" fill="${moodColor(m.v)}" stroke="#fff" stroke-width="2"/>`;
+        g += `<text x="${cx}" y="${Yh(m.h)+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${m.v}</text>`;
+      });
+    });
+    g += `</svg>`;
+    g += `<div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:10px; font-size:11px; color:var(--text-dim);">
+      <span><b style="display:inline-block; width:14px; height:3px; background:#4f8a73; border-radius:2px; vertical-align:middle;"></b> 20 mg</span>
+      <span><b style="display:inline-block; width:14px; height:3px; background:#4a8fa6; border-radius:2px; vertical-align:middle;"></b> 10 mg</span>
+      <span>● ruh hali puanı (renk = iyi/kötü)</span></div>`;
+    weeklyEl.innerHTML = g;
+  }
+}
+
+// ============ TAKVİM ============
+function changeMonth(delta) {
+  currentCalMonth.setMonth(currentCalMonth.getMonth() + delta);
+  renderCalendar();
+}
+
+function dayAverage(key) {
+  const moods = data.entries
+    .filter(e => dateKey(new Date(e.ts)) === key && e.type === 'mood')
+    .map(e => e.mood);
+  if (moods.length === 0) return null;
+  return moods.reduce((a,b)=>a+b,0) / moods.length;
+}
+
+function moodClass(avg) {
+  if (avg === null) return '';
+  if (avg <= -4) return 'mood-m5';
+  if (avg <= -2) return 'mood-m3';
+  if (avg < 0) return 'mood-m1';
+  if (avg === 0) return 'mood-0';
+  if (avg <= 2) return 'mood-p2';
+  if (avg <= 5) return 'mood-p5';
+  if (avg <= 8) return 'mood-p8';
+  return 'mood-p10';
+}
+
+function renderCalendar() {
+  document.getElementById('calendarMonth').textContent = monthYear(currentCalMonth);
+  const grid = document.getElementById('calendarGrid');
+
+  const weekdays = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  let html = weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join('');
+
+  const year = currentCalMonth.getFullYear();
+  const month = currentCalMonth.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const startWeekday = (firstDay.getDay() + 6) % 7; // Pzt=0
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayKey = dateKey(new Date());
+
+  for (let i = 0; i < startWeekday; i++) html += '<div class="cal-day empty"></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(year, month, d);
+    const key = dateKey(date);
+    const avg = dayAverage(key);
+    const cls = moodClass(avg);
+    const isToday = key === todayKey;
+    const hasData = avg !== null;
+
+    html += `<div class="cal-day ${cls} ${isToday?'today':''} ${hasData?'has-data':''}" onclick="showDayDetail('${key}')">
+      <div class="cal-day-num">${d}</div>
+      ${hasData ? `<div style="font-size:9px; opacity:0.8;">${avg>0?'+':''}${avg.toFixed(1)}</div>` : ''}
+    </div>`;
+  }
+
+  grid.innerHTML = html;
+}
+
+let lastDetailKey = null;
+function showDayDetail(key) {
+  lastDetailKey = key;
+  const entries = data.entries
+    .filter(e => dateKey(new Date(e.ts)) === key)
+    .sort((a,b) => new Date(a.ts) - new Date(b.ts));
+
+  document.getElementById('modalTitle').textContent = key + ' detayı';
+
+  if (entries.length === 0) {
+    document.getElementById('modalBody').innerHTML = '<div style="text-align:center; color:var(--text-dim); padding:20px;">Bu güne giriş yok</div>';
+  } else {
+    document.getElementById('modalBody').innerHTML = entries.map(e => {
+      const t = new Date(e.ts);
+      const tStr = pad(t.getHours())+':'+pad(t.getMinutes());
+      if (e.type === 'medication') {
+        return `<div class="day-detail-entry">
+          <div>💊 ${e.medication.dose}mg</div>
+          <div class="day-detail-time">${tStr}</div>
+        </div>`;
+      } else if (e.type === 'water') {
+        return '';
+      } else if (e.type === 'sleep') {
+        return `<div class="day-detail-entry"><div>😴 Uyku: ${fmtSleep(e.minutes)}</div><div class="day-detail-time">${tStr}</div></div>`;
+      } else if (e.type === 'bp') {
+        return `<div class="day-detail-entry"><div>🩺 ${bpFeedLine(e)}</div><div class="day-detail-time">${tStr}</div></div>`;
+      } else {
+        const eventsStr = (e.events||[]).map(ev => ({coffee:'☕',food:'🍽️',sport:'💪',stress:'😰',sleep:'😴',water:'💧'})[ev]).join(' ');
+        return `<div class="day-detail-entry">
+          <div>
+            <strong style="color:${moodColor(e.mood)}">${e.mood>0?'+':''}${e.mood}</strong>
+            ${eventsStr ? ' · ' + eventsStr : ''}
+            ${noteBlock(e)}
+          </div>
+          <div class="day-detail-time">${tStr}</div>
+        </div>`;
+      }
+    }).join('');
+    const wTotal = entries.filter(e=>e.type==='water').reduce((a,e)=>a+(e.amount||100),0);
+    if (wTotal > 0) {
+      document.getElementById('modalBody').innerHTML += `<div class="day-detail-entry"><div>💧 Su toplamı: <strong style="color:#4a8fa6;">${wTotal} ml</strong></div><div class="day-detail-time"></div></div>`;
+    }
+  }
+
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+// ============ ANALİZ ============
+function renderInsights() {
+  const el = document.getElementById('insights');
+  const moods = data.entries.filter(e => e.type === 'mood');
+
+  if (moods.length < 5) {
+    el.innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">📊</div>
+        <div>Analiz için en az 5 ruh hali girişi gerekir.</div>
+        <div style="font-size:12px; margin-top:8px;">Şu an ${moods.length} giriş var. Birkaç gün düzenli kayıt tutunca desen çıkar.</div>
+      </div>`;
+    return;
+  }
+
+  const insights = [];
+
+  // 1. Genel ortalama (son 14 gün)
+  const now = new Date();
+  const ago14 = new Date(now.getTime() - 14*24*60*60*1000);
+  const recentMoods = moods.filter(e => new Date(e.ts) >= ago14).map(e => e.mood);
+  if (recentMoods.length > 0) {
+    const avg = recentMoods.reduce((a,b)=>a+b,0) / recentMoods.length;
+    insights.push({
+      type: avg >= 3 ? 'good' : avg >= 0 ? '' : 'warn',
+      title: 'Son 14 gün ortalaması',
+      value: (avg > 0 ? '+' : '') + avg.toFixed(1),
+      desc: `${recentMoods.length} giriş üzerinden. ${avg >= 3 ? 'Genel olarak iyi gidiyorsun.' : avg >= 0 ? 'Dalgalı, orta seviye.' : 'Son iki hafta zor geçmiş.'}`
+    });
+  }
+
+  // 1b. Uyku
+  const sleeps = data.entries.filter(e => e.type === 'sleep' && new Date(e.ts) >= ago14);
+  if (sleeps.length >= 2) {
+    const avgS = sleeps.reduce((a,e)=>a+e.minutes,0) / sleeps.length;
+    insights.push({
+      type: avgS >= 360 ? 'good' : 'warn',
+      title: '😴 Son 14 gün uyku ortalaması',
+      value: fmtSleep(Math.round(avgS)),
+      desc: sleeps.length + ' gece üzerinden.'
+    });
+    const short = [], enough = [];
+    sleeps.forEach(sl => {
+      const avg = dayAverage(dateKey(new Date(sl.ts)));
+      if (avg === null) return;
+      (sl.minutes < 360 ? short : enough).push(avg);
+    });
+    if (short.length >= 2 && enough.length >= 2) {
+      const m1 = short.reduce((a,b)=>a+b,0)/short.length, m2 = enough.reduce((a,b)=>a+b,0)/enough.length;
+      const diff = m1 - m2;
+      insights.push({
+        type: diff >= 0 ? 'good' : 'warn',
+        title: '😴 Uyku ve ruh hali',
+        value: (diff > 0 ? '+' : '') + diff.toFixed(1) + ' puan',
+        desc: '6 saatten az uyuduğun ' + short.length + ' günde ortalama ' + m1.toFixed(1) + ', 6 saat ve üstü ' + enough.length + ' günde ' + m2.toFixed(1) + '.'
+      });
+    } else {
+      insights.push({ type: '', title: '😴 Uyku ve ruh hali', value: 'ipucu', desc: 'Karşılaştırma için hem 6 saatten az hem 6 saat ve üstü uyuduğun en az 2 şer gün gerekir.' });
+    }
+  }
+
+  // 2. Kahve etkisi
+  const withCoffee = moods.filter(e => (e.events||[]).includes('coffee'));
+  const withoutCoffee = moods.filter(e => !(e.events||[]).includes('coffee'));
+  if (withCoffee.length >= 3 && withoutCoffee.length >= 3) {
+    const avgC = withCoffee.reduce((a,b)=>a+b.mood,0) / withCoffee.length;
+    const avgNC = withoutCoffee.reduce((a,b)=>a+b.mood,0) / withoutCoffee.length;
+    const diff = avgC - avgNC;
+    insights.push({
+      type: diff >= 0 ? 'good' : 'warn',
+      title: '☕ Kahve etkisi',
+      value: (diff > 0 ? '+' : '') + diff.toFixed(1) + ' puan',
+      desc: `Kahve içtiğinde ortalama ${avgC.toFixed(1)}, içmediğinde ${avgNC.toFixed(1)}. ${diff < -1 ? 'Kahve seni düşürüyor gibi.' : diff > 1 ? 'Kahve seni yukarı çekiyor.' : 'Belirgin fark yok.'}`
+    });
+  }
+
+  // 3. İlaç sonrası pik zamanı
+  const medEntries = data.entries.filter(e => e.type === 'medication' && e.medication.dose === 20);
+  const pikTimes = [];
+  medEntries.forEach(med => {
+    const medTime = new Date(med.ts);
+    const medDay = dateKey(medTime);
+    const afterMoods = data.entries
+      .filter(e => e.type === 'mood' && dateKey(new Date(e.ts)) === medDay && new Date(e.ts) > medTime)
+      .filter(e => (new Date(e.ts) - medTime) < 5*60*60*1000)
+      .filter(e => e.mood >= 5);
+    if (afterMoods.length > 0) {
+      const firstPik = afterMoods.sort((a,b) => new Date(a.ts) - new Date(b.ts))[0];
+      const minutesDiff = (new Date(firstPik.ts) - medTime) / 60000;
+      pikTimes.push(minutesDiff);
+    }
+  });
+  if (pikTimes.length >= 3) {
+    const avgPik = pikTimes.reduce((a,b)=>a+b,0) / pikTimes.length;
+    const hours = Math.floor(avgPik / 60);
+    const mins = Math.round(avgPik % 60);
+    insights.push({
+      type: 'good',
+      title: '💊 20mg sonrası pik zamanı',
+      value: `${hours}s ${mins}dk`,
+      desc: `${pikTimes.length} gözleme göre, sabah 20mg aldıktan sonra ortalama ${hours} saat ${mins} dakika sonra "+5 ve üstü" ruh haline giriyorsun.`
+    });
+  }
+
+  // 4. Crash saati tespiti (negatif ruh halinin ne zaman geldiği)
+  const crashMoods = moods.filter(e => e.mood <= -2);
+  if (crashMoods.length >= 3) {
+    const crashHours = crashMoods.map(e => new Date(e.ts).getHours());
+    const avgCrash = crashHours.reduce((a,b)=>a+b,0) / crashHours.length;
+    insights.push({
+      type: 'warn',
+      title: '⚠️ Crash genellikle ne zaman?',
+      value: Math.floor(avgCrash) + ':' + pad(Math.round((avgCrash % 1) * 60)),
+      desc: `${crashMoods.length} kez -2 ve altına düştün, çoğu bu saat civarında. Öğle dozu zamanını bu saate göre ayarlamayı düşün (doktorla konuş).`
+    });
+  }
+
+  // 5. En iyi saat tespiti
+  const bestMoods = moods.filter(e => e.mood >= 7);
+  if (bestMoods.length >= 3) {
+    const bestHours = bestMoods.map(e => new Date(e.ts).getHours());
+    const avgBest = bestHours.reduce((a,b)=>a+b,0) / bestHours.length;
+    insights.push({
+      type: 'good',
+      title: '✨ Zirve saatin',
+      value: Math.floor(avgBest) + ':' + pad(Math.round((avgBest % 1) * 60)),
+      desc: `"+7 ve üstü" ruh haline en çok bu saat civarında giriyorsun (${bestMoods.length} gözlem). Önemli işlerini bu saate planla.`
+    });
+  }
+
+  // 6. Spor etkisi
+  const withSport = moods.filter(e => (e.events||[]).includes('sport'));
+  const withoutSport = moods.filter(e => !(e.events||[]).includes('sport'));
+  if (withSport.length >= 3) {
+    const avgS = withSport.reduce((a,b)=>a+b.mood,0) / withSport.length;
+    const avgNS = withoutSport.reduce((a,b)=>a+b.mood,0) / withoutSport.length;
+    const diff = avgS - avgNS;
+    insights.push({
+      type: diff > 0 ? 'good' : '',
+      title: '💪 Spor etkisi',
+      value: (diff > 0 ? '+' : '') + diff.toFixed(1) + ' puan',
+      desc: `Spor yaptığın zamanlarda ortalama ${avgS.toFixed(1)}, yapmadığında ${avgNS.toFixed(1)}.`
+    });
+  }
+
+  // 7. Stres etkisi
+  const withStress = moods.filter(e => (e.events||[]).includes('stress'));
+  if (withStress.length >= 3) {
+    const avg = withStress.reduce((a,b)=>a+b.mood,0) / withStress.length;
+    insights.push({
+      type: 'bad',
+      title: '😰 Stresli anlarda ortalama',
+      value: (avg > 0 ? '+' : '') + avg.toFixed(1),
+      desc: `${withStress.length} stres işareti attın. Bu anlarda ruh halin ortalama ${avg.toFixed(1)}.`
+    });
+  }
+
+  // 8. Doz sıklığı
+  const todayKey = dateKey(new Date());
+  const last7Days = Array.from({length:7}, (_,i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    return dateKey(d);
+  });
+  const dosesByDay = last7Days.map(k => data.entries.filter(e => dateKey(new Date(e.ts)) === k && e.type === 'medication').length);
+  const avgDoses = dosesByDay.reduce((a,b)=>a+b,0) / 7;
+  insights.push({
+    type: '',
+    title: '📅 Son 7 gün ilaç uyumu',
+    value: avgDoses.toFixed(1) + ' doz/gün',
+    desc: `Hedef 2 doz/gün (20mg + 10mg). Şu an ortalama ${avgDoses.toFixed(1)}. ${avgDoses >= 1.8 ? 'İyi uyum.' : 'Bazı günler doz atlamışsın.'}`
+  });
+
+  el.innerHTML = insights.map(i => `
+    <div class="insight-card ${i.type}">
+      <div class="insight-title">${i.title}</div>
+      <div class="insight-value">${i.value}</div>
+      <div class="insight-desc">${i.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ============ AYARLAR ============
+function setupNotifications() {
+  if (!('Notification' in window)) {
+    alert('Bu tarayıcı bildirim desteklemiyor.');
+    return;
+  }
+  Notification.requestPermission().then(perm => {
+    if (perm === 'granted') {
+      scheduleReminders();
+      showToast('Bildirimler açıldı');
+    } else {
+      alert('Bildirim izni verilmedi.');
+    }
+  });
+}
+
+function scheduleReminders() {
+  const times = ['08:00', '10:00', '13:00', '17:00', '21:00'];
+  const labels = ['Sabah girişi', 'Pik kontrolü', 'Öğle dozu + ruh hali', 'Crash kontrolü', 'Akşam girişi'];
+  const fire = (body, tag) => {
+    try { new Notification('One Day', { body, tag }); } catch(e) {}
+  };
+
+  times.forEach((t, i) => {
+    const [h, m] = t.split(':').map(Number);
+    const now = new Date();
+    const target = new Date();
+    target.setHours(h, m, 0, 0);
+    if (target <= now) target.setDate(target.getDate() + 1);
+    setTimeout(() => {
+      fire(labels[i], 'oneday-' + i);
+      setInterval(() => fire(labels[i], 'oneday-' + i), 24*60*60*1000);
+    }, target - now);
+  });
+
+  // Su hatırlatıcısı: 09:00–21:00 arası her 2 saatte bir, bugün 2 saatte 200 ml'den az içildiyse
+  [9, 11, 13, 15, 17, 19, 21].forEach(h => {
+    const now = new Date();
+    const target = new Date();
+    target.setHours(h, 0, 0, 0);
+    if (target <= now) target.setDate(target.getDate() + 1);
+    const check = () => {
+      const total = todayWaterTotal();
+      const expected = Math.round(WATER_GOAL_ML * (new Date().getHours() - 8) / 13 / 100) * 100;
+      if (total < expected) fire('💧 Su iç! Bugün ' + total + ' ml. Bir bardak (+100 ml) ekle.', 'oneday-water');
+    };
+    setTimeout(() => { check(); setInterval(check, 24*60*60*1000); }, target - now);
+  });
+}
+
+function editReminderTimes() {
+  alert('Şimdilik varsayılan saatler: 8:00, 10:00, 13:00, 17:00, 21:00. Su hatırlatması: 09:00–21:00 arası 2 saatte bir (hedefin gerisindeysen).');
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'oneday-backup-' + dateKey(new Date()) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!(await askConfirm('Mevcut veriler silinecek ve dosyadaki veriler yüklenecek. Emin misin?', 'Yükle'))) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (!imported.entries) throw new Error('Geçersiz dosya');
+      data = imported;
+      saveData(data);
+      showToast('Yedek yüklendi');
+      renderTodayFeed();
+      updateMedButtonStates();
+      updateWaterDisplay();
+    } catch(err) {
+      alert('Dosya okunamadı: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+const REPORT_L = {
+  de: { title:'One Day – Medikations- und Stimmungsprotokoll', patient:'Patient', dob:'geb.', period:'Zeitraum',
+    med:'Medikation', medTxt:'Methylphenidat retard 20 mg morgens + 10 mg mittags (Einnahmezeiten variieren, Selbstbeobachtung)',
+    entries:'Stimmungseinträge', scale:'Stimmungsskala: −5 (sehr schlecht) bis +10 (sehr gut)', avg:'Ø Stimmung', water:'Wasser', mood:'Stimmung',
+    note:'Notiz', noteTr:'Notiz (türkisch)', ev:{coffee:'Kaffee',food:'Essen',sport:'Sport',stress:'Stress',sleep:'Schlaf',water:'Wasser'},
+    sleep:'Schlaf (Nacht)', bp:'Blutdruck', pulse:'Puls', symp:'Beschwerden angegeben', sum:'Zusammenfassung', days:'Tage mit Einträgen', overall:'Gesamt-Ø Stimmung', first20:'Ø Einnahmezeit 20 mg', drug:'Methylphenidat',
+    foot:'Selbstdokumentation des Patienten (private App, keine ärztliche Auswertung).', dateFmt:k=>k.split('-').reverse().join('.') },
+  en: { title:'One Day – Medication and Mood Log', patient:'Patient', dob:'DOB', period:'Period',
+    med:'Medication', medTxt:'Methylphenidate ER 20 mg in the morning + 10 mg at midday (dose times vary, self-observation)',
+    entries:'Mood entries', scale:'Mood scale: −5 (very bad) to +10 (very good)', avg:'Avg mood', water:'Water', mood:'Mood',
+    note:'Note', noteTr:'Note (Turkish)', ev:{coffee:'Coffee',food:'Food',sport:'Exercise',stress:'Stress',sleep:'Sleep',water:'Water'},
+    sleep:'Sleep (night)', bp:'Blood pressure', pulse:'pulse', symp:'symptoms reported', sum:'Summary', days:'Days with entries', overall:'Overall avg mood', first20:'Avg time of 20 mg dose', drug:'Methylphenidate',
+    foot:'Patient self-documentation (private app, not a medical evaluation).', dateFmt:k=>k },
+  nl: { title:'One Day – Medicatie- en stemmingslogboek', patient:'Patiënt', dob:'geb.', period:'Periode',
+    med:'Medicatie', medTxt:"Methylfenidaat retard 20 mg 's ochtends + 10 mg 's middags (innametijden variëren, zelfobservatie)",
+    entries:'Stemmingsmetingen', scale:'Stemmingsschaal: −5 (zeer slecht) tot +10 (zeer goed)', avg:'Gem. stemming', water:'Water', mood:'Stemming',
+    note:'Notitie', noteTr:'Notitie (Turks)', ev:{coffee:'Koffie',food:'Eten',sport:'Sport',stress:'Stress',sleep:'Slaap',water:'Water'},
+    sleep:'Slaap (nacht)', bp:'Bloeddruk', pulse:'pols', symp:'klachten gemeld', sum:'Samenvatting', days:'Dagen met registraties', overall:'Gem. stemming totaal', first20:'Gem. tijd 20 mg', drug:'Methylfenidaat',
+    foot:'Zelfregistratie van de patiënt (privé-app, geen medische beoordeling).', dateFmt:k=>k.split('-').reverse().join('-') },
+  tr: { title:'One Day · İlaç/Ruh Hali Raporu', patient:'Hasta', dob:'geb.', period:'Dönem',
+    med:'İlaç', medTxt:'Methylphenidat retard 20mg sabah + 10mg öğle (saatler değişken)',
+    entries:'Ruh hali girişi', scale:'Ruh hali: −5 (çok kötü) ile +10 (harika)', avg:'Ortalama', water:'Su', mood:'Ruh hali',
+    note:'Not', noteTr:'Not', ev:{coffee:'Kahve',food:'Yemek',sport:'Spor',stress:'Stres',sleep:'Uyku',water:'Su'},
+    sleep:'Uyku (gece)', bp:'Tansiyon', pulse:'nabız', symp:'şikayet var', sum:'Özet', days:'Giriş olan gün', overall:'Genel ortalama', first20:'20 mg ort. saat', drug:'Methylphenidat',
+    foot:'Hastanın kendi kaydı (özel uygulama, tıbbi değerlendirme değildir).', dateFmt:k=>k }
+};
+
+async function exportPrint() {
+  const lang = (document.getElementById('reportLang') || {}).value || getReportLang();
+  const period = (document.getElementById('reportPeriod') || {}).value || 'all';
+  const L = REPORT_L[lang];
+  const now = new Date();
+  let relevant = data.entries.slice();
+  if (period !== 'all') {
+    const from = new Date(now.getTime() - Number(period)*24*60*60*1000);
+    relevant = relevant.filter(e => new Date(e.ts) >= from);
+  }
+  if (relevant.length === 0) { showToast('Bu dönemde kayıt yok'); return; }
+  relevant.sort((a,b) => new Date(a.ts) - new Date(b.ts));
+  const startDate = new Date(relevant[0].ts);
+
+  const w = window.open('', '_blank');
+  if (!w) { alert('Pop-up engellendi, tarayıcıdan izin ver.'); return; }
+  w.document.write('<p style="font-family:sans-serif;padding:30px;">…</p>');
+
+  // Notları toplu çevir (yalnızca eksik olanlar)
+  let failed = 0;
+  if (lang !== 'tr') {
+    const todo = relevant.filter(e => e.type === 'mood' && e.note && !noteTr(e, lang));
+    if (todo.length) {
+      if (!(await askConfirm(todo.length + ' not ' + LANG_NAMES[lang] + ' diline çevrilmek üzere internet üzerinden çeviri servisine gönderilecek (başka hiçbir veri gönderilmez). Vazgeçersen notlar Türkçe kalır.', 'Gönder'))) {
+        failed = todo.length;
+      } else {
+        for (let i = 0; i < todo.length; i++) {
+          showToast('Çevriliyor ' + (i+1) + '/' + todo.length);
+          const t = await translateText(todo[i].note, lang);
+          if (t) { todo[i].tr = todo[i].tr || {}; todo[i].tr[lang] = t; } else failed++;
+        }
+        saveData(data);
+        refreshAfterNote();
+      }
+    }
+  }
+
+  const days = {};
+  relevant.forEach(e => {
+    const k = dateKey(new Date(e.ts));
+    (days[k] = days[k] || []).push(e);
+  });
+  const moods = relevant.filter(e => e.type === 'mood');
+  const overall = moods.length ? (moods.reduce((a,e)=>a+e.mood,0)/moods.length).toFixed(1) : '–';
+  const t20 = relevant.filter(e => e.type==='medication' && e.medication.dose===20).map(e => { const t=new Date(e.ts); return t.getHours()*60+t.getMinutes(); });
+  const avg20 = t20.length ? (() => { const m = Math.round(t20.reduce((a,b)=>a+b,0)/t20.length); return pad(Math.floor(m/60))+':'+pad(m%60); })() : '–';
+
+  let html = `
+    <html><head><meta charset="UTF-8"><title>${L.title}</title>
+    <style>
+      body { font-family: sans-serif; padding: 30px; color: #000; }
+      h1 { border-bottom: 2px solid #000; padding-bottom: 8px; font-size: 20px; }
+      h2 { margin-top: 22px; background: #eee; padding: 6px 10px; font-size: 14px; }
+      .entry { padding: 4px 0; font-size: 13px; border-bottom: 1px dashed #ccc; }
+      .med { color: #0a6; font-weight: bold; }
+      .foot { margin-top: 30px; font-size: 11px; color: #666; }
+    </style></head><body>
+    <h1>${L.title}</h1>
+    <p><strong>${L.patient}:</strong> Mert Akyıldız (${L.dob} 24.01.1980)</p>
+    <p><strong>${L.period}:</strong> ${L.dateFmt(dateKey(startDate))} – ${L.dateFmt(dateKey(now))}</p>
+    <p><strong>${L.med}:</strong> ${L.medTxt}</p>
+    <p>${L.scale}</p>
+    <h2>${L.sum}</h2>
+    <p>${L.days}: ${Object.keys(days).length} · ${L.entries}: ${moods.length} · ${L.overall}: ${overall} · ${L.first20}: ${avg20}</p>
+  `;
+
+  Object.keys(days).sort().reverse().forEach(k => {
+    const avg = dayAverage(k);
+    const wml = days[k].filter(e=>e.type==='water').reduce((a,e)=>a+(e.amount||100),0);
+    html += `<h2>${L.dateFmt(k)} ${avg !== null ? '· ' + L.avg + ': ' + avg.toFixed(1) : ''}${wml ? ' · ' + L.water + ': ' + wml + ' ml' : ''}</h2>`;
+    days[k].sort((a,b) => new Date(a.ts) - new Date(b.ts)).forEach(e => {
+      const t = new Date(e.ts);
+      const tStr = pad(t.getHours())+':'+pad(t.getMinutes());
+      if (e.type === 'medication') {
+        html += `<div class="entry med">${tStr} – ${e.medication.dose} mg ${L.drug}</div>`;
+      } else if (e.type === 'water') {
+        return;
+      } else if (e.type === 'sleep') {
+        html += `<div class="entry">${L.sleep}: ${Math.floor(e.minutes/60)}:${pad(e.minutes%60)} h</div>`;
+      } else if (e.type === 'bp') {
+        html += `<div class="entry">${tStr} – ${L.bp}: ${e.sys}/${e.dia} mmHg${e.pulse ? ', ' + L.pulse + ' ' + e.pulse + '/min' : ''}${e.symptom ? ' (' + L.symp + ')' : ''}</div>`;
+      } else {
+        const ev = (e.events||[]).map(x => L.ev[x] || x).join(', ');
+        let noteHtml = '';
+        if (e.note) {
+          const tr = lang === 'tr' ? '' : noteTr(e, lang);
+          noteHtml = tr ? ' – ' + L.note + ': ' + escapeHtml(tr) : ' – ' + (lang === 'tr' ? L.note : L.noteTr) + ': ' + escapeHtml(e.note);
+        }
+        html += `<div class="entry">${tStr} – ${L.mood}: ${e.mood>0?'+':''}${e.mood}${ev?' ('+ev+')':''}${noteHtml}</div>`;
+      }
+    });
+  });
+
+  html += `<p class="foot">${L.foot}</p></body></html>`;
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+  if (failed) showToast(failed + ' not çevrilemedi, Türkçe kaldı');
+  setTimeout(() => w.print(), 500);
+}
+
+async function deleteAll() {
+  if (!(await askConfirm('TÜM veriler silinecek. Emin misin?', 'Devam'))) return;
+  if (!(await askConfirm('Son uyarı: geri alınamaz. Devam edilsin mi?', 'Hepsini sil'))) return;
+  data = { entries: [], settings: {} };
+  saveData(data);
+  showToast('Veriler silindi');
+  renderTodayFeed();
+  updateMedButtonStates();
+  updateWaterDisplay();
+  updateSleepDisplay();
+}
+
+// ============ BAŞLANGIÇ ============
+function init() {
+  const now = new Date();
+  document.getElementById('todayDate').textContent = dateReadable(now);
+  moodSlider.value = 0;
+  moodNumber.textContent = '0';
+  moodLabel.textContent = 'Kaydırarak seç';
+  const rl = document.getElementById('reportLang'); if (rl) rl.value = getReportLang();
+  renderTodayFeed();
+  updateMedButtonStates();
+  updateWaterDisplay();
+  updateSleepDisplay();
+}
+
+init();
+</script>
+
+</body>
+</html>
